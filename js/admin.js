@@ -94,7 +94,7 @@
               <header class="ka-topbar"><button class="ka-menu-toggle" id="ka-menu" aria-label="Open navigation">☰</button><div><span class="ka-top-kicker">KENZORA AUTO / ADMIN</span><b>Inventory management</b></div><div class="ka-admin-profile"><span class="ka-avatar">K</span><span><b>Administrator</b><small>Management portal</small></span></div></header>
               <section class="ka-content">
                 <div class="ka-welcome"><div><span class="ka-eyebrow">YOUR DEALERSHIP AT A GLANCE</span><h1>Dashboard</h1><p>Manage your vehicles, listings and sales from one place.</p></div><button class="ka-primary" id="ka-add">＋ Add a vehicle</button></div>
-                <div class="ka-stats" id="ka-stats"></div>
+                <div class="ka-stats" id="ka-stats"></div><section class="ka-inventory-health" id="ka-inventory-health" aria-label="Inventory status overview"></section>
                 <section class="ka-inventory-panel">
                   <div class="ka-panel-heading"><div><span class="ka-eyebrow">VEHICLE MANAGEMENT</span><h2 id="ka-list-title">All vehicles</h2><p id="ka-list-count">Your current inventory</p></div><div class="ka-list-tools"><label class="ka-search"><span>⌕</span><input id="ka-search" type="search" placeholder="Search vehicles…"></label><button class="ka-secondary" id="ka-refresh" title="Refresh inventory">↻ <span>Refresh</span></button></div></div>
                   <div class="ka-filter-row">
@@ -145,6 +145,21 @@
           <article class="ka-stat"><div class="ka-stat-icon violet">$</div><div><span>Available listing value</span><b class="ka-stat-money">$ ${money(value)}</b><small>${drafts} draft listing${drafts===1?'':'s'}</small></div></article>`;
         $('#count-all').textContent=cars.length; $('#count-available').textContent=available;
         $('#count-sold').textContent=sold; $('#count-draft').textContent=drafts;
+        const total=cars.length||1;
+        const pct=value=>Math.round((value/total)*100);
+        $('#ka-inventory-health').innerHTML=`
+          <div class="ka-health-copy"><span class="ka-eyebrow">INVENTORY SNAPSHOT</span><h2>Vehicle status overview</h2><p>A quick view of how your current inventory is distributed.</p></div>
+          <div class="ka-health-visual">
+            <div class="ka-health-bar" role="img" aria-label="${available} available, ${sold} sold, ${drafts} draft vehicles">
+              <span class="available" style="width:${pct(available)}%"></span><span class="sold" style="width:${pct(sold)}%"></span><span class="draft" style="width:${pct(drafts)}%"></span>
+            </div>
+            <div class="ka-health-legend">
+              <span><i class="available"></i>Available <b>${available}</b></span>
+              <span><i class="sold"></i>Sold <b>${sold}</b></span>
+              <span><i class="draft"></i>Drafts <b>${drafts}</b></span>
+            </div>
+          </div>`;
+
       }
 
       function renderRows() {
