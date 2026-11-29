@@ -149,3 +149,11 @@ footer{background:#071634;color:#a9b8d6;padding:60px 0 24px;font-size:.9rem}.fg{
 .ops-card-foot{padding-top:17px;color:#9fb1ce;font-size:.65rem}
 @media(max-width:900px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.process-heading{align-items:flex-start;flex-direction:column;gap:14px}.process-operations-grid{grid-template-columns:1fr;gap:28px}}
 @media(max-width:600px){.process-hero{padding:65px 0 58px}.process-hero-points{gap:8px}.process-hero-points span{font-size:.64rem}.process-section,.process-partners,.process-operations{padding:58px 0}.process-grid,.partner-grid{grid-template-columns:1fr}.process-card,.process-card-featured{grid-column:auto;padding:22px 20px 22px 76px;min-height:0}.process-number{left:18px;top:20px;width:42px;height:42px}.process-note{flex-direction:column;gap:5px}.process-ops-card{padding:21px 18px}.ops-vehicle-line{flex-direction:column;gap:5px}.ops-vehicle-line strong{text-align:left}}
+
+/* Seven-step journey indicator */
+.process-rail{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:0;margin:0 0 22px;position:relative}
+.process-rail:before{content:"";position:absolute;left:6%;right:6%;top:16px;height:2px;background:#dce6f5}
+.process-rail li{position:relative;z-index:1;display:grid;justify-items:center;gap:7px;text-align:center;color:#68778f;font-size:.65rem;font-weight:600}
+.process-rail li span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#edf3ff;border:3px solid #fff;box-shadow:0 0 0 1px #dce6f5;color:var(--blue);font-size:.63rem;font-weight:700}
+.process-rail li:last-child span{background:var(--navy);color:#fff;box-shadow:0 0 0 1px var(--navy)}
+@media(max-width:600px){.process-rail{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.process-rail:before{display:none}.process-rail li{font-size:.6rem}}
