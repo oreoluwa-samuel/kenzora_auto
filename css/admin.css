@@ -26,3 +26,18 @@ body:has(#app){background:var(--ka-bg)!important;color:var(--ka-text);font-famil
 @media(max-width:760px){.ka-shell{grid-template-columns:1fr}.ka-sidebar{position:fixed;left:-270px;top:0;width:250px;transition:left .25s;box-shadow:12px 0 35px #071b3a20}.ka-sidebar.open{left:0}.ka-menu-toggle{display:block}.ka-topbar{padding:0 17px;height:68px}.ka-content{padding:25px 16px}.ka-welcome{align-items:flex-start;flex-direction:column}.ka-welcome h1{font-size:1.55rem}.ka-welcome>.ka-primary{width:100%}.ka-panel-heading{align-items:flex-start;flex-direction:column;padding:20px 17px 15px}.ka-list-tools{width:100%}.ka-search{flex:1;min-width:0}.ka-filter-row{padding:0 17px;gap:17px}.ka-table th:first-child,.ka-table td:first-child{padding-left:17px}.ka-footer{padding:17px 0}.ka-admin-profile>span:last-child{display:none}}
 @media(max-width:520px){.ka-stats{grid-template-columns:1fr 1fr;gap:9px}.ka-stat{padding:13px 10px;gap:9px}.ka-stat-icon{width:34px;height:34px;flex-basis:34px;font-size:.95rem}.ka-stat span{font-size:.58rem}.ka-stat b{font-size:1.12rem}.ka-stat .ka-stat-money{font-size:.85rem}.ka-stat small{font-size:.52rem}.ka-list-tools .ka-secondary span{display:none}.ka-list-tools .ka-secondary{padding:10px 12px}.ka-form-grid{grid-template-columns:1fr 1fr}.ka-form-section,.ka-modal-head{padding-left:17px;padding-right:17px}.ka-modal-actions{padding-left:17px;padding-right:17px}.ka-upload-label{flex-wrap:wrap}.ka-upload-label input{margin-left:0;width:100%;max-width:none}.ka-login{padding:27px 22px}.ka-footer{font-size:.53rem}}
 @media(max-width:370px){.ka-stats{grid-template-columns:1fr}.ka-form-grid{grid-template-columns:1fr}.ka-wide{grid-column:auto}}
+
+
+/* Inventory snapshot panel */
+.ka-inventory-health{display:grid;grid-template-columns:minmax(210px,.75fr) minmax(280px,1.25fr);align-items:center;gap:28px;padding:20px 23px;margin:-7px 0 24px;background:linear-gradient(110deg,#fff,#f9fbff);border:1px solid var(--ka-line);border-radius:13px}
+.ka-health-copy h2{font-size:.98rem;color:var(--ka-navy);margin:5px 0 4px}
+.ka-health-copy p{font-size:.66rem;color:var(--ka-muted);margin:0}
+.ka-health-bar{height:11px;display:flex;overflow:hidden;gap:3px;border-radius:20px;background:#edf1f7}
+.ka-health-bar span{display:block;min-width:0;transition:width .25s}
+.ka-health-bar .available{background:#22a06b}.ka-health-bar .sold{background:#e16b68}.ka-health-bar .draft{background:#e8ad42}
+.ka-health-legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:13px}
+.ka-health-legend span{display:flex;align-items:center;gap:6px;color:#718098;font-size:.64rem}
+.ka-health-legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.ka-health-legend i.available{background:#22a06b}.ka-health-legend i.sold{background:#e16b68}.ka-health-legend i.draft{background:#e8ad42}
+.ka-health-legend b{color:var(--ka-navy);font-size:.68rem;margin-left:2px}
+@media(max-width:760px){.ka-inventory-health{grid-template-columns:1fr;gap:17px;padding:18px}}
