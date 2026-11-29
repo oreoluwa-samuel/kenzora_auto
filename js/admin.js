@@ -96,7 +96,6 @@
                 <div class="ka-welcome"><div><span class="ka-eyebrow">YOUR DEALERSHIP AT A GLANCE</span><h1>Dashboard</h1><p>Manage your vehicles, listings and sales from one place.</p></div><button class="ka-primary" id="ka-add">＋ Add a vehicle</button></div>
                 <div class="ka-stats" id="ka-stats"></div><section class="ka-inventory-health" id="ka-inventory-health" aria-label="Inventory status overview"></section>
                 <section class="ka-checks" id="ka-checks" aria-label="Inventory data checks"></section>
-                <section class="ka-analytics" id="ka-analytics" aria-label="Revenue overview and sales forecast"></section>
                 <section class="ka-inventory-panel">
                   <div class="ka-panel-heading"><div><span class="ka-eyebrow">VEHICLE MANAGEMENT</span><h2 id="ka-list-title">All vehicles</h2><p id="ka-list-count">Your current inventory</p></div><div class="ka-list-tools"><label class="ka-search"><span>⌕</span><input id="ka-search" type="search" placeholder="Search vehicles…"></label><button class="ka-secondary" id="ka-refresh" title="Refresh inventory">↻ <span>Refresh</span></button></div></div>
                   <div class="ka-filter-row">
@@ -127,7 +126,7 @@
       async function refresh() {
         const target=$('#ka-table-wrap');
         if(target) target.innerHTML='<div class="ka-loading"><span></span> Updating inventory…</div>';
-        try { await loadCars(); renderStats(); renderChecks(); renderDemoAnalytics(); renderRows(); }
+        try { await loadCars(); renderStats(); renderChecks(); renderRows(); }
         catch(error) {
           console.error(error);
           if(target) target.innerHTML=`<div class="ka-empty"><b>We couldn't load your inventory</b><p>${esc(error.message)}</p><button class="ka-secondary" id="ka-try-again">Try again</button></div>`;
@@ -199,45 +198,6 @@
               <p>Missing-field counts above. A vehicle may appear in more than one check.</p>
             </article>
           </div>`;
-      }
-
-      // Temporary planning figures; replace with recorded sales data when available.
-      function renderDemoAnalytics() {
-        const history = [
-          {label:'Month 1',value:18000},{label:'Month 2',value:24000},
-          {label:'Month 3',value:21000},{label:'Month 4',value:29000},
-          {label:'Month 5',value:34000},{label:'Month 6',value:39000}
-        ];
-        const forecast = [
-          {label:'Month 7',value:43000},{label:'Month 8',value:48000},
-          {label:'Month 9',value:52000}
-        ];
-        const max = 55000;
-        const bars = [...history,...forecast].map((item,index)=>`
-          <div class="ka-revenue-column ${index>=history.length?'forecast':''}">
-            <div class="ka-revenue-bar-wrap"><span class="ka-revenue-value">$ ${money(item.value)}</span><div class="ka-revenue-bar" style="height:${Math.round(item.value/max*100)}%"></div></div>
-            <span class="ka-revenue-month">${item.label}</span>
-          </div>`).join('');
-        $('#ka-analytics').innerHTML = `
-          <div class="ka-analytics-heading">
-            <div><span class="ka-eyebrow">BUSINESS PERFORMANCE</span><h2>Revenue & sales forecast</h2><p>Track revenue trends and review projected performance.</p></div>
-            <span class="ka-demo-tag">FORECAST OVERVIEW</span>
-          </div>
-          <div class="ka-demo-warning"><b>Planning estimates.</b> Forecast figures are for internal planning and are not recorded sales results.</div>
-          <div class="ka-forecast-kpis">
-            <article><span>Monthly revenue</span><b>$ 39,000</b><small>Planning baseline</small></article>
-            <article><span>Projected next month</span><b>$ 43,000</b><small>Revenue projection</small></article>
-            <article><span>3-month projection</span><b>$ 143,000</b><small>Projected total, months 7–9</small></article>
-          </div>
-          <div class="ka-revenue-panel">
-            <div class="ka-revenue-title"><div><h3>Revenue trend & forecast</h3><p>Monthly revenue and projected values (USD)</p></div><div class="ka-chart-legend"><span><i></i>Revenue trend</span><span><i class="future"></i>Forecast</span></div></div>
-            <div class="ka-revenue-chart" role="img" aria-label="Revenue planning chart showing monthly values and projected revenue for the next three months.">
-              <div class="ka-chart-axis"><span>$55k</span><span>$40k</span><span>$25k</span><span>$10k</span><span>$0</span></div>
-              <div class="ka-revenue-bars">${bars}</div>
-            </div>
-            <div class="ka-forecast-note"><span>Dashed bars</span> represent projected revenue, not completed sales.</div>
-          </div>
-        `;
       }
 
       function renderRows() {
