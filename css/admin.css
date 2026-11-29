@@ -41,3 +41,22 @@ body:has(#app){background:var(--ka-bg)!important;color:var(--ka-text);font-famil
 .ka-health-legend i.available{background:#22a06b}.ka-health-legend i.sold{background:#e16b68}.ka-health-legend i.draft{background:#e8ad42}
 .ka-health-legend b{color:var(--ka-navy);font-size:.68rem;margin-left:2px}
 @media(max-width:760px){.ka-inventory-health{grid-template-columns:1fr;gap:17px;padding:18px}}
+
+/* Listing readiness checks */
+.ka-checks{margin:0 0 24px;padding:21px 23px;background:#fff;border:1px solid var(--ka-line);border-radius:14px;box-shadow:0 4px 18px #102b5605}
+.ka-checks-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:16px}
+.ka-checks-heading h2{font-size:1rem;color:var(--ka-navy);margin:5px 0 3px}
+.ka-checks-heading p{font-size:.66rem;color:var(--ka-muted);margin:0}
+.ka-checks-total{font-size:.62rem;color:#7a879b;background:#f4f7fb;border:1px solid #e8edf4;border-radius:30px;padding:7px 11px;white-space:nowrap}
+.ka-checks-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.ka-check-card{min-width:0;padding:14px;border:1px solid #edf0f5;border-radius:11px;background:#fcfdff}
+.ka-check-top{display:flex;align-items:center;gap:8px}
+.ka-check-icon{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;font-size:.9rem;font-weight:700}
+.ka-check-icon.photo{background:#edf3ff;color:#2864e8}.ka-check-icon.vin{background:#e9f8f0;color:#14804a}.ka-check-icon.price{background:#fff5df;color:#a66b00}.ka-check-icon.review{background:#fff0ee;color:#b42318}
+.ka-check-label{font-size:.62rem;color:#718098;font-weight:600}
+.ka-check-value{font-size:1.35rem;line-height:1.35;font-weight:700;color:var(--ka-navy);margin-top:9px}
+.ka-check-card p{font-size:.58rem;line-height:1.6;color:#8a96a8;margin:5px 0 0}
+.ka-check-track{height:5px;border-radius:9px;background:#edf1f7;overflow:hidden;margin-top:8px}
+.ka-check-track span{display:block;height:100%;border-radius:9px;background:#2864e8;transition:width .25s}
+@media(max-width:1000px){.ka-checks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ka-checks{padding:17px}.ka-checks-heading{align-items:flex-start;flex-direction:column;gap:8px}.ka-checks-grid{grid-template-columns:1fr 1fr}.ka-check-card{padding:11px}.ka-check-label{font-size:.57rem}}
