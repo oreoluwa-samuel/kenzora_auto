@@ -9,10 +9,8 @@ const FIREBASE_CONFIG = {
   appId: "1:532523798447:web:c79da3b5827db2dd16e95a"
 };
 
-// Cloudinary photo hosting will be configured in the next step.
-const CLOUDINARY = { cloudName: "", preset: "" };
-// Cloudinary configuration
+// Cloudinary photo upload configuration.
 const CLOUDINARY = {
-  cloudName: 'loyc2ydt',
-  preset: 'Kenzora_auto_upload'
+  cloudName: "loyc2ydt",
+  preset: "Kenzora_auto_upload"
 };
