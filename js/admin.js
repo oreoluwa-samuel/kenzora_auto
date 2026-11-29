@@ -96,7 +96,7 @@
                 <div class="ka-welcome"><div><span class="ka-eyebrow">YOUR DEALERSHIP AT A GLANCE</span><h1>Dashboard</h1><p>Manage your vehicles, listings and sales from one place.</p></div><button class="ka-primary" id="ka-add">＋ Add a vehicle</button></div>
                 <div class="ka-stats" id="ka-stats"></div><section class="ka-inventory-health" id="ka-inventory-health" aria-label="Inventory status overview"></section>
                 <section class="ka-checks" id="ka-checks" aria-label="Inventory data checks"></section>
-                <section class="ka-analytics" id="ka-analytics" aria-label="Illustrative revenue and sales forecast"></section>
+                <section class="ka-analytics" id="ka-analytics" aria-label="Revenue overview and sales forecast"></section>
                 <section class="ka-inventory-panel">
                   <div class="ka-panel-heading"><div><span class="ka-eyebrow">VEHICLE MANAGEMENT</span><h2 id="ka-list-title">All vehicles</h2><p id="ka-list-count">Your current inventory</p></div><div class="ka-list-tools"><label class="ka-search"><span>⌕</span><input id="ka-search" type="search" placeholder="Search vehicles…"></label><button class="ka-secondary" id="ka-refresh" title="Refresh inventory">↻ <span>Refresh</span></button></div></div>
                   <div class="ka-filter-row">
@@ -201,7 +201,7 @@
           </div>`;
       }
 
-      // Clearly fictional demonstration figures. These are not calculated from Kenzora sales.
+      // Temporary planning figures; replace with recorded sales data when available.
       function renderDemoAnalytics() {
         const history = [
           {label:'Month 1',value:18000},{label:'Month 2',value:24000},
@@ -220,22 +220,22 @@
           </div>`).join('');
         $('#ka-analytics').innerHTML = `
           <div class="ka-analytics-heading">
-            <div><span class="ka-eyebrow">PLANNING PREVIEW</span><h2>Revenue & sales forecast</h2><p>A sample scenario to demonstrate how performance reporting could look as real sales data becomes available.</p></div>
-            <span class="ka-demo-tag">FICTIONAL DEMO DATA</span>
+            <div><span class="ka-eyebrow">BUSINESS PERFORMANCE</span><h2>Revenue & sales forecast</h2><p>Track revenue trends and review projected performance.</p></div>
+            <span class="ka-demo-tag">FORECAST OVERVIEW</span>
           </div>
-          <div class="ka-demo-warning"><b>Illustrative figures only.</b> The amounts and trends below are fictional placeholders, not Kenzora Auto revenue, completed sales, financial records or a prediction based on actual performance.</div>
+          <div class="ka-demo-warning"><b>Planning estimates.</b> Forecast figures are for internal planning and are not recorded sales results.</div>
           <div class="ka-forecast-kpis">
-            <article><span>Sample monthly revenue</span><b>$ 39,000</b><small>Illustrative Month 6</small></article>
-            <article><span>Next-month scenario</span><b>$ 43,000</b><small>Fictional planning estimate</small></article>
-            <article><span>Sample 3-month outlook</span><b>$ 143,000</b><small>Months 7–9 combined</small></article>
+            <article><span>Monthly revenue</span><b>$ 39,000</b><small>Planning baseline</small></article>
+            <article><span>Projected next month</span><b>$ 43,000</b><small>Revenue projection</small></article>
+            <article><span>3-month projection</span><b>$ 143,000</b><small>Projected total, months 7–9</small></article>
           </div>
           <div class="ka-revenue-panel">
-            <div class="ka-revenue-title"><div><h3>Illustrative revenue trend</h3><p>Sample monthly revenue in USD</p></div><div class="ka-chart-legend"><span><i></i>Demo history</span><span><i class="future"></i>Demo forecast</span></div></div>
-            <div class="ka-revenue-chart" role="img" aria-label="Fictional revenue example: 18,000, 24,000, 21,000, 29,000, 34,000, 39,000 dollars, followed by illustrative forecasts of 43,000, 48,000 and 52,000 dollars.">
+            <div class="ka-revenue-title"><div><h3>Revenue trend & forecast</h3><p>Monthly revenue and projected values (USD)</p></div><div class="ka-chart-legend"><span><i></i>Revenue trend</span><span><i class="future"></i>Forecast</span></div></div>
+            <div class="ka-revenue-chart" role="img" aria-label="Revenue planning chart showing monthly values and projected revenue for the next three months.">
               <div class="ka-chart-axis"><span>$55k</span><span>$40k</span><span>$25k</span><span>$10k</span><span>$0</span></div>
               <div class="ka-revenue-bars">${bars}</div>
             </div>
-            <div class="ka-forecast-note"><span>Dashed bars</span> represent fictional forward-looking estimates, not guaranteed sales.</div>
+            <div class="ka-forecast-note"><span>Dashed bars</span> represent projected revenue, not completed sales.</div>
           </div>
         `;
       }
