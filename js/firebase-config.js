@@ -11,3 +11,8 @@ const FIREBASE_CONFIG = {
 
 // Cloudinary photo hosting will be configured in the next step.
 const CLOUDINARY = { cloudName: "", preset: "" };
+// Cloudinary configuration
+const CLOUDINARY = {
+  cloudName: 'loyc2ydt',
+  preset: 'Kenzora_auto_upload'
+};
