@@ -95,6 +95,7 @@
               <section class="ka-content">
                 <div class="ka-welcome"><div><span class="ka-eyebrow">YOUR DEALERSHIP AT A GLANCE</span><h1>Dashboard</h1><p>Manage your vehicles, listings and sales from one place.</p></div><button class="ka-primary" id="ka-add">＋ Add a vehicle</button></div>
                 <div class="ka-stats" id="ka-stats"></div><section class="ka-inventory-health" id="ka-inventory-health" aria-label="Inventory status overview"></section>
+                <section class="ka-checks" id="ka-checks" aria-label="Inventory data checks"></section>
                 <section class="ka-inventory-panel">
                   <div class="ka-panel-heading"><div><span class="ka-eyebrow">VEHICLE MANAGEMENT</span><h2 id="ka-list-title">All vehicles</h2><p id="ka-list-count">Your current inventory</p></div><div class="ka-list-tools"><label class="ka-search"><span>⌕</span><input id="ka-search" type="search" placeholder="Search vehicles…"></label><button class="ka-secondary" id="ka-refresh" title="Refresh inventory">↻ <span>Refresh</span></button></div></div>
                   <div class="ka-filter-row">
@@ -125,7 +126,7 @@
       async function refresh() {
         const target=$('#ka-table-wrap');
         if(target) target.innerHTML='<div class="ka-loading"><span></span> Updating inventory…</div>';
-        try { await loadCars(); renderStats(); renderRows(); }
+        try { await loadCars(); renderStats(); renderChecks(); renderRows(); }
         catch(error) {
           console.error(error);
           if(target) target.innerHTML=`<div class="ka-empty"><b>We couldn't load your inventory</b><p>${esc(error.message)}</p><button class="ka-secondary" id="ka-try-again">Try again</button></div>`;
@@ -160,6 +161,43 @@
             </div>
           </div>`;
 
+      }
+
+      function renderChecks() {
+        const total=cars.length;
+        const withPhotos=cars.filter(car=>firstPhoto(car)).length;
+        const missingPhotos=total-withPhotos;
+        const missingVin=cars.filter(car=>!String(car.vin||'').trim()).length;
+        const missingPrice=cars.filter(car=>!(Number(car.price)>0)).length;
+        const photoPct=total?Math.round(withPhotos/total*100):0;
+        $('#ka-checks').innerHTML=`
+          <div class="ka-checks-heading">
+            <div><span class="ka-eyebrow">LISTING READINESS</span><h2>Inventory checks</h2><p>Quick checks to help keep vehicle listings complete and useful to buyers.</p></div>
+            <span class="ka-checks-total">${total} record${total===1?'':'s'} reviewed</span>
+          </div>
+          <div class="ka-checks-grid">
+            <article class="ka-check-card">
+              <div class="ka-check-top"><span class="ka-check-icon photo">▧</span><span class="ka-check-label">Photo coverage</span></div>
+              <div class="ka-check-value">${photoPct}%</div>
+              <div class="ka-check-track"><span style="width:${photoPct}%"></span></div>
+              <p>${withPhotos} of ${total} vehicles have at least one photo.</p>
+            </article>
+            <article class="ka-check-card">
+              <div class="ka-check-top"><span class="ka-check-icon vin">⌕</span><span class="ka-check-label">VIN details missing</span></div>
+              <div class="ka-check-value">${missingVin}</div>
+              <p>Vehicle records without a VIN entered.</p>
+            </article>
+            <article class="ka-check-card">
+              <div class="ka-check-top"><span class="ka-check-icon price">$</span><span class="ka-check-label">Price not entered</span></div>
+              <div class="ka-check-value">${missingPrice}</div>
+              <p>Vehicle records with no positive listing price.</p>
+            </article>
+            <article class="ka-check-card">
+              <div class="ka-check-top"><span class="ka-check-icon review">!</span><span class="ka-check-label">Needs attention</span></div>
+              <div class="ka-check-value">${missingPhotos+missingVin+missingPrice}</div>
+              <p>Missing-field counts above. A vehicle may appear in more than one check.</p>
+            </article>
+          </div>`;
       }
 
       function renderRows() {
