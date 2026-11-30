@@ -236,14 +236,14 @@
             catch(error){alert('Could not update vehicle: '+error.message);}
           }
           if(action==='delete'&&confirm('Delete this vehicle permanently? This cannot be undone.')){
-            try{await Store.deleteDoc(Store.doc(db,'cars',car.id));await refresh();}
+            try{await Store.deleteDoc(Store.doc(db,'cars',car.id));try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Deleted vehicle',detail:[car.year,car.make,car.model].filter(Boolean).join(' '),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}await refresh();}
             catch(error){alert('Could not delete vehicle: '+error.message);}
           }
         };
       }
 
       function thumbnails(key) {
-        return `<div class="ka-photo-grid" id="photos-${key}">${photos[key].map((url,index)=>`<div class="ka-photo-thumb"><img src="${esc(imageUrl(url,220))}" alt="Vehicle photo"><button type="button" data-remove-photo="${key}" data-index="${index}" aria-label="Remove photo">×</button></div>`).join('')}</div>`;
+        return `<div class="ka-photo-grid" id="photos-${key}">${photos[key].map((url,index)=>`<div class="ka-photo-thumb"><img src="${esc(imageUrl(url,220))}" alt="Vehicle photo"><span class="ka-photo-order">${index+1}</span><div class="ka-photo-controls"><button type="button" data-move-photo="${key}" data-index="${index}" data-dir="-1" aria-label="Move photo left" ${index===0?'disabled':''}>←</button><button type="button" data-move-photo="${key}" data-index="${index}" data-dir="1" aria-label="Move photo right" ${index===photos[key].length-1?'disabled':''}>→</button><button type="button" data-remove-photo="${key}" data-index="${index}" aria-label="Remove photo">×</button></div></div>`).join('')}</div>`;
       }
 
       function openVehicleForm(car) {
@@ -276,7 +276,7 @@
         modal.addEventListener('click',event=>{
           if(event.target===modal)close();
           const remove=event.target.closest('[data-remove-photo]');
-          if(remove){const key=remove.dataset.removePhoto;photos[key].splice(Number(remove.dataset.index),1);modal.querySelector('#photos-'+key).outerHTML=thumbnails(key);}
+          if(remove){const key=remove.dataset.removePhoto;photos[key].splice(Number(remove.dataset.index),1);modal.querySelector('#photos-'+key).outerHTML=thumbnails(key);return;}const move=event.target.closest('[data-move-photo]');if(move){const key=move.dataset.movePhoto,index=Number(move.dataset.index),next=index+Number(move.dataset.dir);if(next>=0&&next<photos[key].length){[photos[key][index],photos[key][next]]=[photos[key][next],photos[key][index]];modal.querySelector('#photos-'+key).outerHTML=thumbnails(key);}}
         });
         async function upload(input,key){
           if(!input.files.length)return;
@@ -298,8 +298,8 @@
             const data=Object.fromEntries(new FormData(event.currentTarget));
             ['year','price','estRetail','odometer','cylinders','doors'].forEach(key=>{data[key]=data[key]===''?null:Number(data[key]);});
             const vehicle={...data,before:photos.before,after:photos.after,sample:false};
-            if(editingCar)await Store.updateDoc(Store.doc(db,'cars',editingCar.id),vehicle);
-            else await Store.addDoc(collection,{...vehicle,createdAt:Date.now()});
+            if(editingCar){await Store.updateDoc(Store.doc(db,'cars',editingCar.id),vehicle);try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Edited vehicle',detail:[vehicle.year,vehicle.make,vehicle.model].filter(Boolean).join(' '),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}}
+            else {await Store.addDoc(collection,{...vehicle,createdAt:Date.now()});try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Added vehicle',detail:[vehicle.year,vehicle.make,vehicle.model].filter(Boolean).join(' '),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}}
             close();await refresh();
           }catch(error){$('#ka-form-message').textContent='Could not save vehicle: '+error.message;console.error(error);save.disabled=false;save.textContent='Save vehicle';}
         };
