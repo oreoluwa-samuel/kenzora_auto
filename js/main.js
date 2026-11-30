@@ -1,6 +1,24 @@
-// Mobile menu
-const burger=document.querySelector('.burger'),menu=document.querySelector('nav ul');
-if(burger)burger.addEventListener('click',()=>{const open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',String(open));});
+// Responsive shared navigation
+const burger=document.querySelector('.burger'),menu=document.querySelector('#main-menu');
+if(burger&&menu)burger.addEventListener('click',()=>{
+  const open=menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded',String(open));
+});
+document.addEventListener('click',event=>{
+  const header=event.target.closest('header');
+  if(!header){
+    document.querySelectorAll('header nav details[open]').forEach(item=>item.removeAttribute('open'));
+    if(menu&&menu.classList.contains('open'))menu.classList.remove('open');
+    if(burger)burger.setAttribute('aria-expanded','false');
+  }
+});
+document.querySelectorAll('header nav a').forEach(link=>link.addEventListener('click',()=>{
+  if(menu&&menu.classList.contains('open')){
+    menu.classList.remove('open');
+    if(burger)burger.setAttribute('aria-expanded','false');
+  }
+}));
+
 // Scroll reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
