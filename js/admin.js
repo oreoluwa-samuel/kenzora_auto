@@ -88,7 +88,7 @@
                 <button class="ka-nav-item" data-filter="sold"><i>✓</i> Sold vehicles</button>
                 <button class="ka-nav-item" data-filter="draft"><i>◷</i> Draft listings</button>
               </nav>
-              <div class="ka-side-bottom"><div class="ka-help-card"><span class="ka-help-icon">✦</span><b>Need a hand?</b><p>Manage your listings and keep your inventory up to date.</p></div><button class="ka-logout" id="ka-logout"><span>↪</span> Log out</button></div>
+              
             </aside>
             <main class="ka-main">
               <header class="ka-topbar"><button class="ka-menu-toggle" id="ka-menu" aria-label="Open navigation">☰</button><div><span class="ka-top-kicker">KENZORA AUTO / ADMIN</span><b>Inventory management</b></div><div class="ka-admin-profile"><span class="ka-avatar">K</span><span><b>Administrator</b><small>Management portal</small></span></div></header>
@@ -106,12 +106,10 @@
                   </div>
                   <div id="ka-table-wrap"><div class="ka-loading"><span></span> Loading inventory…</div></div>
                 </section>
-                <footer class="ka-footer"><span>© ${new Date().getFullYear()} Kenzora Auto</span><span>Inventory management system</span></footer>
               </section>
             </main>
           </div>`;
         $('#ka-add').onclick = () => openVehicleForm(null);
-        $('#ka-logout').onclick = () => Auth.signOut(auth);
         $('#ka-refresh').onclick = refresh;
         $('#ka-search').addEventListener('input',event=>{searchTerm=event.target.value.trim().toLowerCase();renderRows();});
         $('#ka-menu').onclick = () => $('#ka-sidebar').classList.toggle('open');
