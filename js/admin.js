@@ -41,7 +41,7 @@
   (async () => {
     try {
       const [App,Auth,Store] = await Promise.all([loadFirebase('app'),loadFirebase('auth'),loadFirebase('firestore')]);
-      const app = App.initializeApp(config);
+      const app = App.getApps().length ? App.getApp() : App.initializeApp(config);
       const auth = Auth.getAuth(app);
       const db = Store.getFirestore(app);
       const collection = Store.collection(db,'cars');
