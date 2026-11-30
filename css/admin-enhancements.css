@@ -1,3 +1,26 @@
 /* Additional Kenzora Auto admin portal components */
 .ka-extra-view{display:grid;gap:18px}.ka-extra-view[hidden]{display:none}.ka-extra-heading{display:flex;justify-content:space-between;gap:16px}.ka-extra-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ka-extra-stats article,.ka-extra-panel{background:#fff;border:1px solid #e7ecf3;border-radius:13px;padding:18px}.ka-extra-stats article{display:grid;gap:6px}.ka-extra-stats small{color:#75839a}.ka-extra-stats b{font-size:1.3rem;color:#0b1f42}.ka-extra-tools{display:flex;gap:10px;margin-bottom:14px}.ka-extra-tools input,.ka-extra-tools select,.ka-status-select{padding:10px;border:1px solid #dfe6f0;border-radius:8px}.ka-extra-tools input{flex:1}.ka-message-cell{max-width:260px;white-space:normal}.ka-no-data{padding:25px!important;text-align:center;color:#75839a}.ka-sales-chart{height:190px;display:flex;align-items:flex-end;justify-content:space-around;gap:12px}.ka-sales-bar-wrap{display:flex;flex:1;height:100%;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}.ka-sales-bar{width:35px;background:#2864e8;border-radius:6px 6px 0 0}.ka-activity-list article{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #edf0f5}.ka-profile-panel{max-width:620px;display:grid;gap:20px}.ka-profile-panel form{display:grid;gap:12px;max-width:420px}.ka-profile-panel label{display:grid;gap:6px}.ka-bulk-toolbar{display:flex;gap:8px;padding:12px;background:#f2f6ff}.ka-bulk-toolbar[hidden]{display:none}.ka-bulk-toolbar span{margin-right:auto}.ka-row-check{margin-right:9px}.ka-notification{border:1px solid #e7ecf3;border-radius:9px;padding:8px 12px;background:white}.ka-nav-count{margin-left:auto;background:#ffffff20;padding:2px 6px;border-radius:20px}@media(max-width:900px){.ka-extra-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.ka-extra-heading{flex-direction:column}.ka-extra-tools{flex-direction:column}.ka-bulk-toolbar{flex-wrap:wrap}}
 .ka-photo-thumb{position:relative}.ka-photo-order{position:absolute;left:5px;top:5px;padding:2px 6px;border-radius:20px;background:#0b1f42d9;color:#fff;font-size:.55rem}.ka-photo-controls{position:absolute;right:3px;bottom:3px;display:flex;gap:3px}.ka-photo-controls button{width:21px;height:21px;border:0;border-radius:5px;background:#0b1f42e8;color:#fff;font-size:.72rem;cursor:pointer}.ka-photo-controls button:disabled{opacity:.35;cursor:not-allowed}.ka-photo-controls button[data-remove-photo]{background:#b42318}
+
+/* Cleaner account profile and simplified sidebar */
+.ka-profile-panel{max-width:680px;gap:0;padding:0;overflow:hidden}
+.ka-profile-account{display:flex;align-items:center;gap:14px;padding:22px 24px;border-bottom:1px solid #e7ecf3}
+.ka-profile-avatar{width:46px;height:46px;display:grid;place-items:center;flex:0 0 46px;border-radius:13px;background:#edf3ff;color:#2864e8;font-weight:700;font-size:1.1rem}
+.ka-profile-account-copy{display:grid;gap:4px;min-width:0}
+.ka-profile-account-copy>b{font-size:.82rem;color:#172844;overflow-wrap:anywhere}
+.ka-profile-account-copy>small{font-size:.64rem;color:#75839a}
+.ka-profile-label{font-size:.57rem;letter-spacing:.12em;font-weight:700;color:#2864e8}
+.ka-profile-state{margin-left:auto;white-space:nowrap;padding:6px 10px;border-radius:30px;background:#e9f8f0;color:#14804a;font-size:.59rem;font-weight:600}
+.ka-profile-panel form{padding:23px 24px;max-width:460px}
+.ka-profile-panel form h2{margin:5px 0;color:#0b1f42;font-size:1.15rem}
+.ka-profile-help{margin:0;color:#75839a;font-size:.66rem}
+.ka-profile-panel form label{font-size:.66rem;color:#56657a;font-weight:600}
+.ka-profile-panel form input{width:100%;padding:11px 12px;border:1px solid #dfe6f0;border-radius:8px;font:400 .75rem 'Poppins',sans-serif}
+.ka-profile-panel form input:focus{outline:0;border-color:#7da4ef;box-shadow:0 0 0 3px #2864e814}
+.ka-profile-panel form #ka-password-message{min-height:16px;margin:0;font-size:.65rem;color:#14804a}
+.ka-profile-signout{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 24px;background:#fafbfd;border-top:1px solid #e7ecf3}
+.ka-profile-signout b{font-size:.74rem;color:#172844}
+.ka-profile-signout p{margin:4px 0 0;font-size:.63rem;color:#75839a}
+.ka-signout-button{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid #f0c9c5;border-radius:9px;background:#fff;color:#b42318;font:600 .68rem 'Poppins',sans-serif;cursor:pointer}
+.ka-signout-button:hover{background:#fff0ee}
+@media(max-width:520px){.ka-profile-account,.ka-profile-signout{padding:17px;align-items:flex-start}.ka-profile-state{font-size:.53rem}.ka-profile-panel form{padding:19px 17px}.ka-profile-signout{flex-direction:column}.ka-signout-button{width:100%;justify-content:center}}
