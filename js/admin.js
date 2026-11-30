@@ -243,7 +243,15 @@
               if(!Number.isFinite(amount)||amount<=0){alert('Enter a valid sale amount greater than zero.');return;}
               try{
                 await Store.updateDoc(Store.doc(db,'cars',car.id),{status:'sold',salePrice:amount,soldAt:Date.now()});
-                try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Completed vehicle sale',detail:[car.year,car.make,car.model].filter(Boolean).join(' ')+' sold for 
+                try{
+                  await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Completed vehicle sale',detail:[car.year,car.make,car.model].filter(Boolean).join(' ')+' sold for $'+money(amount),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});
+                }catch(logError){console.warn('Activity log not saved:',logError);}
+                await refresh();
+                window.dispatchEvent(new Event('ka-admin-data-changed'));
+              }catch(error){alert('Could not mark vehicle as sold. Check your Firebase administrator UID and Firestore cars write rule. Details: '+error.message);}
+            }
+            return;
+          }
           if(action==='delete'&&confirm('Delete this vehicle permanently? This cannot be undone.')){
             try{await Store.deleteDoc(Store.doc(db,'cars',car.id));try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Deleted vehicle',detail:[car.year,car.make,car.model].filter(Boolean).join(' '),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}await refresh();}
             catch(error){alert('Could not delete vehicle: '+error.message);}
