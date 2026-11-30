@@ -232,8 +232,98 @@
           if(!car)return;
           if(action==='edit'){openVehicleForm(car);return;}
           if(action==='sold'){
-            try{await Store.updateDoc(Store.doc(db,'cars',car.id),{status:car.status==='sold'?'available':'sold'});await refresh();}
-            catch(error){alert('Could not update vehicle: '+error.message);}
+            if(car.status==='sold'){
+              if(!confirm('Relist this vehicle and remove its completed-sale record?'))return;
+              try{await Store.updateDoc(Store.doc(db,'cars',car.id),{status:'available',salePrice:Store.deleteField(),soldAt:Store.deleteField()});await refresh();window.dispatchEvent(new Event('ka-admin-data-changed'));}
+              catch(error){alert('Could not relist vehicle: '+error.message);}
+            }else{
+              const raw=prompt('Enter the final sale amount in USD:');
+              if(raw===null)return;
+              const amount=Number(raw);
+              if(!Number.isFinite(amount)||amount<=0){alert('Enter a valid sale amount greater than zero.');return;}
+              try{
+                await Store.updateDoc(Store.doc(db,'cars',car.id),{status:'sold',salePrice:amount,soldAt:Date.now()});
+                try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Completed vehicle sale',detail:[car.year,car.make,car.model].filter(Boolean).join(' ')+' sold for 
+          if(action==='delete'&&confirm('Delete this vehicle permanently? This cannot be undone.')){
+            try{await Store.deleteDoc(Store.doc(db,'cars',car.id));try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Deleted vehicle',detail:[car.year,car.make,car.model].filter(Boolean).join(' '),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}await refresh();}
+            catch(error){alert('Could not delete vehicle: '+error.message);}
+          }
+        };
+      }
+
+      function thumbnails(key) {
+        return `<div class="ka-photo-grid" id="photos-${key}">${photos[key].map((url,index)=>`<div class="ka-photo-thumb"><img src="${esc(imageUrl(url,220))}" alt="Vehicle photo"><span class="ka-photo-order">${index+1}</span><div class="ka-photo-controls"><button type="button" data-move-photo="${key}" data-index="${index}" data-dir="-1" aria-label="Move photo left" ${index===0?'disabled':''}>←</button><button type="button" data-move-photo="${key}" data-index="${index}" data-dir="1" aria-label="Move photo right" ${index===photos[key].length-1?'disabled':''}>→</button><button type="button" data-remove-photo="${key}" data-index="${index}" aria-label="Remove photo">×</button></div></div>`).join('')}</div>`;
+      }
+
+      function openVehicleForm(car) {
+        editingCar=car; photos={before:[...(car?.before||[])],after:[...(car?.after||[])]};
+        const value=car||{status:'available',title:'Rebuilt',transmission:'Automatic',fuel:'Gasoline',hasKey:'Yes',vehicleType:'Automobile'};
+        const modal=document.createElement('div'); modal.className='ka-modal';
+        modal.innerHTML=`
+          <section class="ka-modal-card" role="dialog" aria-modal="true" aria-labelledby="ka-form-title">
+            <header class="ka-modal-head"><div><span class="ka-eyebrow">VEHICLE DETAILS</span><h2 id="ka-form-title">${car?'Edit vehicle':'Add a vehicle'}</h2><p>Enter the details customers will see in your inventory.</p></div><button type="button" class="ka-close" id="ka-close" aria-label="Close">×</button></header>
+            <form id="ka-vehicle-form">
+              <div class="ka-form-section"><h3><span>01</span> Basic information</h3><div class="ka-form-grid">
+                ${fields.map(([key,label,type,width])=>{
+                  const current=value[key]??'';
+                  if(Array.isArray(type))return `<label class="ka-field"><span>${label}</span><select name="${key}">${type.map(option=>`<option value="${esc(option)}" ${current===option?'selected':''}>${esc(option)}</option>`).join('')}</select></label>`;
+                  if(type==='textarea')return `<label class="ka-field ka-wide"><span>${label}</span><textarea name="${key}" rows="3" placeholder="Add details…">${esc(current)}</textarea></label>`;
+                  return `<label class="ka-field ${width==='wide'?'ka-wide':''}"><span>${label}</span><input name="${key}" type="${type||'text'}" value="${esc(current)}" ${['year','make','model','price','odometer'].includes(key)?'required':''}></label>`;
+                }).join('')}
+              </div></div>
+              <div class="ka-form-section"><h3><span>02</span> Vehicle photos</h3><p class="ka-form-hint">Add auction photos and restored vehicle photos. You can select multiple images at once.</p>
+                <div class="ka-upload-block"><label class="ka-upload-label" for="ka-after"><span class="ka-upload-icon">＋</span><span><b>After-repair photos</b><small>Current / restored vehicle condition</small></span><input type="file" id="ka-after" accept="image/*" multiple></label>${thumbnails('after')}</div>
+                <div class="ka-upload-block"><label class="ka-upload-label" for="ka-before"><span class="ka-upload-icon">＋</span><span><b>Before / auction photos</b><small>Original auction condition</small></span><input type="file" id="ka-before" accept="image/*" multiple></label>${thumbnails('before')}</div>
+              </div>
+              <p class="ka-form-message" id="ka-form-message" aria-live="polite"></p>
+              <footer class="ka-modal-actions"><button type="button" class="ka-secondary" id="ka-cancel">Cancel</button><button type="submit" class="ka-primary" id="ka-save">Save vehicle</button></footer>
+            </form>
+          </section>`;
+        document.body.appendChild(modal);
+        const close=()=>modal.remove();
+        $('#ka-close').onclick=close; $('#ka-cancel').onclick=close;
+        modal.addEventListener('click',event=>{
+          if(event.target===modal)close();
+          const remove=event.target.closest('[data-remove-photo]');
+          if(remove){const key=remove.dataset.removePhoto;photos[key].splice(Number(remove.dataset.index),1);modal.querySelector('#photos-'+key).outerHTML=thumbnails(key);return;}const move=event.target.closest('[data-move-photo]');if(move){const key=move.dataset.movePhoto,index=Number(move.dataset.index),next=index+Number(move.dataset.dir);if(next>=0&&next<photos[key].length){[photos[key][index],photos[key][next]]=[photos[key][next],photos[key][index]];modal.querySelector('#photos-'+key).outerHTML=thumbnails(key);}}
+        });
+        async function upload(input,key){
+          if(!input.files.length)return;
+          if(typeof CLOUDINARY==='undefined'||!CLOUDINARY.cloudName||!CLOUDINARY.preset)throw new Error('Cloudinary configuration is missing. Check js/firebase-config.js.');
+          for(const file of input.files){
+            $('#ka-form-message').textContent='Uploading '+file.name+'…';
+            const body=new FormData();body.append('file',file);body.append('upload_preset',CLOUDINARY.preset);
+            const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY.cloudName}/image/upload`,{method:'POST',body});
+            const result=await response.json();
+            if(!response.ok||!result.secure_url)throw new Error(result.error?.message||'Photo upload failed.');
+            photos[key].push(result.secure_url);
+          }
+          input.value='';modal.querySelector('#photos-'+key).outerHTML=thumbnails(key);
+        }
+        $('#ka-vehicle-form').onsubmit=async event=>{
+          event.preventDefault();const save=$('#ka-save');save.disabled=true;save.textContent='Saving…';
+          try{
+            await upload($('#ka-after'),'after');await upload($('#ka-before'),'before');
+            const data=Object.fromEntries(new FormData(event.currentTarget));
+            ['year','price','estRetail','odometer','cylinders','doors'].forEach(key=>{data[key]=data[key]===''?null:Number(data[key]);});
+            const vehicle={...data,before:photos.before,after:photos.after,sample:false};
+            if(editingCar){await Store.updateDoc(Store.doc(db,'cars',editingCar.id),vehicle);try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Edited vehicle',detail:[vehicle.year,vehicle.make,vehicle.model].filter(Boolean).join(' '),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}}
+            else {await Store.addDoc(collection,{...vehicle,createdAt:Date.now()});try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Added vehicle',detail:[vehicle.year,vehicle.make,vehicle.model].filter(Boolean).join(' '),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}}
+            close();await refresh();
+          }catch(error){$('#ka-form-message').textContent='Could not save vehicle: '+error.message;console.error(error);save.disabled=false;save.textContent='Save vehicle';}
+        };
+        document.addEventListener('keydown',function closeOnEscape(event){if(event.key==='Escape'&&document.body.contains(modal)){close();document.removeEventListener('keydown',closeOnEscape);}});
+      }
+    }catch(error){
+      console.error('Kenzora admin initialization failed:',error);
+      root.innerHTML=`<div class="ka-setup"><h2>Dashboard could not start</h2><p>${esc(error.message||error)}</p><button class="ka-primary" onclick="location.reload()">Reload dashboard</button></div>`;
+    }
+  })();
+})();+money(amount),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}
+                await refresh();window.dispatchEvent(new Event('ka-admin-data-changed'));
+              }catch(error){alert('Could not mark vehicle as sold. Check your Firebase administrator UID and Firestore cars write rule. Details: '+error.message);}
+            }
+            return;
           }
           if(action==='delete'&&confirm('Delete this vehicle permanently? This cannot be undone.')){
             try{await Store.deleteDoc(Store.doc(db,'cars',car.id));try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Deleted vehicle',detail:[car.year,car.make,car.model].filter(Boolean).join(' '),actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}await refresh();}
