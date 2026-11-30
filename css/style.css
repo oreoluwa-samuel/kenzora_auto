@@ -185,3 +185,15 @@ footer{background:#071634;color:#a9b8d6;padding:60px 0 24px;font-size:.9rem}.fg{
 body.ka-lightbox-open{overflow:hidden}
 @media(max-width:800px){.ka-booking-wrap{grid-template-columns:1fr;padding:22px;gap:18px}}
 @media(max-width:520px){.ka-booking-wrap{padding:17px}.ka-booking-wrap .kc-fields{grid-template-columns:1fr}.ka-appointment-banner{font-size:.6rem;margin:20px 15px 0}.ka-gallery-expand img{max-height:420px}}
+
+
+/* Saved cars: showroom hours and booking callout */
+.ka-saved-visit{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin:0 0 32px;padding:27px 30px;border:1px solid #e2e8f0;border-radius:18px;background:linear-gradient(120deg,#0b1f42,#173a68);color:#fff;box-shadow:0 15px 35px #0b1f4215}
+.ka-saved-visit .eyebrow{color:#9fc0ff;margin-bottom:8px}
+.ka-saved-visit h2{color:#fff;margin:0 0 9px;font-size:1.45rem}
+.ka-saved-visit p{max-width:430px;margin:0;color:#cbd7e9;font-size:.77rem;line-height:1.8}
+.ka-saved-visit-hours{display:grid;gap:9px;padding:19px 20px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff0d;color:#e6edf8;font-size:.69rem}
+.ka-saved-visit-hours b{font-size:.86rem;color:#fff}
+.ka-saved-visit-hours strong{color:#8de4df;font-size:.64rem;letter-spacing:.08em}
+.ka-saved-visit-hours .btn{justify-self:start;margin-top:5px;background:#22c5a0;border-color:#22c5a0}
+@media(max-width:700px){.ka-saved-visit{grid-template-columns:1fr;padding:21px;gap:18px}.ka-saved-visit-hours{padding:16px}}
