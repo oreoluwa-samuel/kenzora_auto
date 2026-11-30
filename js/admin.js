@@ -55,8 +55,7 @@
           <main class="ka-login-wrap">
             <form class="ka-login" id="ka-login-form">
               <div class="ka-login-decoration" aria-hidden="true"><span></span><i></i></div>
-              <a class="ka-login-brand" href="index.html" aria-label="Kenzora Auto home"><img src="assets/logo.png" alt="Kenzora Auto logo"></a>
-              <span class="ka-login-caption">DEALER MANAGEMENT PORTAL</span>
+              <div class="ka-login-brand"><img src="assets/logo.png" alt="Kenzora Auto logo"></div>
               <h1>Welcome back</h1>
               <p class="ka-login-intro">Sign in to manage your Kenzora Auto inventory.</p>
               <label>Email address<span class="ka-login-field"><input name="email" type="email" autocomplete="username" placeholder="Enter your email address" required></span></label>
@@ -64,7 +63,7 @@
               <div class="ka-login-forgot"><a href="#" id="ka-forgot-password">Forgot password?</a></div>
               <button class="ka-primary ka-full" type="submit">Sign in <span>→</span></button>
               <p class="ka-login-error" id="ka-login-error" aria-live="polite"></p>
-              <div class="ka-login-bottom"><a href="https://mycardealer.great-site.net/" target="_blank" rel="noopener noreferrer">Browse public inventory ↗</a><span>Secure administrator access</span></div>
+              <div class="ka-login-bottom"><a href="index.html">Visit Kenzora Website ↗</a></div>
             </form>
           </main>`;
         const passwordInput=$('#ka-login-password');
