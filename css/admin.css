@@ -104,3 +104,33 @@ body:has(#app){background:var(--ka-bg)!important;color:var(--ka-text);font-famil
  .ka-login h1{font-size:1.55rem}
 }
 @media(max-width:380px){.ka-login{padding:25px 19px}.ka-login-wrap{padding:12px}}
+
+/* Kenzora login — dark, minimal, teal-accented */
+.ka-login-wrap{min-height:100vh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at 12% 15%,#2a6c7a55 0,transparent 28%),radial-gradient(ellipse at 88% 88%,#1c5c7350 0,transparent 30%),#22263d}
+.ka-login-card{position:relative;width:min(100%,760px);min-height:0;display:block;overflow:hidden;border:1px solid #ffffff16;border-radius:25px;background:#343850;box-shadow:0 28px 70px #10142680}
+.ka-login-brand-panel{display:none!important}
+.ka-login{position:relative;z-index:1;display:grid;gap:17px;width:min(100%,470px);max-width:470px;margin:0 auto;padding:44px 38px 35px;border:0;border-radius:0;background:transparent;box-shadow:none;color:#fff}
+.ka-login-mobile-brand{display:grid;place-items:center;margin:0 auto 2px}
+.ka-login-mobile-brand img{width:148px;height:74px;object-fit:contain;padding:7px 13px;background:#fff;border-radius:12px}
+.ka-login-overline{color:#35d7d8;font-size:.58rem;letter-spacing:.19em;text-align:center}
+.ka-login h1{color:#fff;text-align:center;font-size:1.55rem;letter-spacing:-.025em;margin:4px 0 0}
+.ka-login-intro{color:#c0c7d9!important;text-align:center;margin:-7px 0 16px!important;font-size:.72rem!important}
+.ka-login label{display:grid;gap:8px;color:#d9deeb;font-size:.66rem;font-weight:500}
+.ka-login-input-wrap{height:43px;padding:0 2px;border:0;border-bottom:1px solid #a8b0c8;border-radius:0;background:transparent}
+.ka-login-input-wrap:focus-within{border-color:#29d6dc;background:transparent;box-shadow:none}
+.ka-login-input-wrap input{color:#fff;font-size:.75rem}
+.ka-login-input-wrap input::placeholder{color:#9ba5bc}
+.ka-login-field-icon{color:#aeb9d0}
+.ka-password-toggle{color:#35d7d8}
+.ka-login .ka-full{min-height:48px;margin-top:17px;border-radius:5px;background:#24d2d7;color:#14263b;box-shadow:none;justify-content:center;font-weight:700}
+.ka-login .ka-full:hover{background:#46e2e5}
+.ka-login-error{color:#ffb4ad!important;text-align:center}
+.ka-login-security{justify-content:center;border-top:1px solid #ffffff18;color:#aab3c8}
+.ka-login-security span{color:#43dadd}
+.ka-login-live-inventory{text-align:center}
+.ka-login-live-inventory a{color:#e6ebf6;font-size:.67rem;text-decoration:none;border-bottom:1px solid #42dadd;padding-bottom:3px}
+.ka-login-live-inventory a:hover{color:#42dadd}
+.ka-login-copyright{text-align:center;color:#929bb2;margin-top:5px}
+.ka-login-card:before{content:"";position:absolute;left:-55px;top:-95px;width:210px;height:245px;border-radius:42% 58% 62% 38%;background:linear-gradient(135deg,#2bcbd0aa,#315b9d99);transform:rotate(-23deg);pointer-events:none}
+.ka-login-card:after{content:"";position:absolute;left:-95px;top:-120px;width:300px;height:280px;border-radius:40% 60% 60% 40%;border:1px solid #ffffff16;transform:rotate(19deg);pointer-events:none}
+@media(max-width:600px){.ka-login-wrap{padding:14px;min-height:100svh}.ka-login-card{width:100%;border-radius:19px}.ka-login{padding:37px 24px 27px}.ka-login-mobile-brand img{width:132px;height:68px}}
