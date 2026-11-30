@@ -174,17 +174,17 @@ footer{background:#071634;color:#a9b8d6;padding:60px 0 24px;font-size:.9rem}.fg{
 .ka-booking-wrap .kc-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ka-booking-wrap .kc-form label{font-size:.7rem}
 .ka-booking-wrap input,.ka-booking-wrap select,.ka-booking-wrap textarea{max-width:100%}
-.ka-expand-hint{text-align:right;margin:6px 0 13px;color:#4e5d73;font-size:.72rem}
-.ka-gallery-expand{position:relative;display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
-.ka-gallery-expand img{display:block;width:100%;max-height:640px;object-fit:contain;border-radius:12px}
-.ka-gallery-expand span{position:absolute;left:0;right:0;bottom:0;padding:10px 13px;text-align:left;color:#fff;background:linear-gradient(transparent,#08172ddd);font-size:.76rem}
+
+
+
+
 .ka-lightbox[hidden]{display:none}
 .ka-lightbox{position:fixed;z-index:9999;inset:0;display:grid;place-items:center;padding:35px;background:#050b17ed;cursor:zoom-out}
 .ka-lightbox img{max-width:min(94vw,1500px);max-height:90vh;object-fit:contain}
 .ka-lightbox-close{position:absolute;top:18px;right:22px;width:44px;height:44px;border:1px solid #ffffff66;border-radius:50%;background:#ffffff18;color:#fff;font-size:1.7rem;cursor:pointer}
 body.ka-lightbox-open{overflow:hidden}
 @media(max-width:800px){.ka-booking-wrap{grid-template-columns:1fr;padding:22px;gap:18px}}
-@media(max-width:520px){.ka-booking-wrap{padding:17px}.ka-booking-wrap .kc-fields{grid-template-columns:1fr}.ka-appointment-banner{font-size:.6rem;margin:20px 15px 0}.ka-gallery-expand img{max-height:420px}}
+@media(max-width:520px){.ka-booking-wrap{padding:17px}.ka-booking-wrap .kc-fields{grid-template-columns:1fr}.ka-appointment-banner{font-size:.6rem;margin:20px 15px 0}}
 
 
 /* Saved cars: showroom hours and booking callout */
@@ -197,3 +197,7 @@ body.ka-lightbox-open{overflow:hidden}
 .ka-saved-visit-hours strong{color:#8de4df;font-size:.64rem;letter-spacing:.08em}
 .ka-saved-visit-hours .btn{justify-self:start;margin-top:5px;background:#22c5a0;border-color:#22c5a0}
 @media(max-width:700px){.ka-saved-visit{grid-template-columns:1fr;padding:21px;gap:18px}.ka-saved-visit-hours{padding:16px}}
+
+/* Main vehicle gallery image */
+.ka-gallery-main-image{display:block;width:100%;max-height:640px;aspect-ratio:16/10;object-fit:contain;border-radius:12px;background:#dfe6f3}
+@media(max-width:520px){.ka-gallery-main-image{max-height:420px}}
