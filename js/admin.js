@@ -52,21 +52,51 @@
 
       function renderLogin() {
         root.innerHTML = `
-          <main class="ka-login-wrap"><form class="ka-login" id="ka-login-form">
-            <div class="ka-login-mark">K</div><span class="ka-eyebrow">KENZORA AUTO • SECURE ACCESS</span>
-            <h1>Welcome back</h1><p>Sign in to manage your vehicle inventory.</p>
-            <label>Email address<input name="email" type="email" autocomplete="username" placeholder="you@example.com" required></label>
-            <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></label>
-            <button class="ka-primary ka-full" type="submit">Sign in <span>→</span></button><p class="ka-login-error" id="ka-login-error" aria-live="polite"></p>
-          </form></main>`;
+          <main class="ka-login-wrap">
+            <section class="ka-login-card" aria-label="Kenzora Auto administrator sign in">
+              <aside class="ka-login-brand-panel">
+                <div class="ka-login-brand"><img src="assets/logo.png" alt="Kenzora Auto logo"><span>KENZORA AUTO</span></div>
+                <div class="ka-login-brand-copy">
+                  <span class="ka-login-overline">DEALER MANAGEMENT PORTAL</span>
+                  <h2>Everything your dealership needs, in one place.</h2>
+                  <p>Manage vehicle listings, customer enquiries and sales with a secure, streamlined workspace.</p>
+                </div>
+                <div class="ka-login-brand-foot"><span class="ka-login-pulse"></span> Secure administrator access</div>
+                <div class="ka-login-orb ka-login-orb-one"></div><div class="ka-login-orb ka-login-orb-two"></div>
+              </aside>
+              <form class="ka-login" id="ka-login-form">
+                <div class="ka-login-mobile-brand"><img src="assets/logo.png" alt="Kenzora Auto logo"></div>
+                <span class="ka-login-overline">WELCOME BACK</span>
+                <h1>Sign in to your account</h1>
+                <p class="ka-login-intro">Enter your administrator credentials to continue.</p>
+                <label>Email address
+                  <span class="ka-login-input-wrap"><span class="ka-login-field-icon">✉</span><input name="email" type="email" autocomplete="username" placeholder="name@company.com" required></span>
+                </label>
+                <label>Password
+                  <span class="ka-login-input-wrap"><span class="ka-login-field-icon">▣</span><input id="ka-login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="ka-password-toggle" type="button" id="ka-toggle-password" aria-label="Show password">Show</button></span>
+                </label>
+                <button class="ka-primary ka-full" type="submit"><span>Sign in securely</span><span aria-hidden="true">→</span></button>
+                <p class="ka-login-error" id="ka-login-error" aria-live="polite"></p>
+                <div class="ka-login-security"><span>▣</span> Your account is protected by Firebase Authentication.</div>
+                <div class="ka-login-copyright">© ${new Date().getFullYear()} Kenzora Auto</div>
+              </form>
+            </section>
+          </main>`;
+        const passwordInput=$('#ka-login-password');
+        $('#ka-toggle-password').onclick=()=>{
+          const reveal=passwordInput.type==='password';
+          passwordInput.type=reveal?'text':'password';
+          $('#ka-toggle-password').textContent=reveal?'Hide':'Show';
+          $('#ka-toggle-password').setAttribute('aria-label',reveal?'Hide password':'Show password');
+        };
         $('#ka-login-form').onsubmit = async event => {
           event.preventDefault();
-          const button = event.currentTarget.querySelector('button');
-          button.disabled = true; button.textContent = 'Signing in…';
+          const button = event.currentTarget.querySelector('button[type="submit"]');
+          button.disabled = true; button.innerHTML = '<span>Signing in…</span><span>↻</span>';
           try { await Auth.signInWithEmailAndPassword(auth,event.currentTarget.email.value,event.currentTarget.password.value); }
           catch(error) {
             $('#ka-login-error').textContent = 'Unable to sign in. Check your email and password.';
-            button.disabled = false; button.innerHTML = 'Sign in <span>→</span>'; console.error(error);
+            button.disabled = false; button.innerHTML = '<span>Sign in securely</span><span>→</span>'; console.error(error);
           }
         };
       }
