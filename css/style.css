@@ -216,3 +216,41 @@ body.ka-lightbox-open{overflow:hidden}
 .ka-lightbox-nav.next{grid-column:3;grid-row:1}
 body.ka-lightbox-open{overflow:hidden}
 @media(max-width:600px){.ka-lightbox{grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;padding:65px 8px 12px}.ka-lightbox-nav{width:36px;height:36px;font-size:1.5rem}.ka-lightbox img{max-height:calc(100vh - 120px)}.ka-gallery-open>span{right:8px;bottom:8px;padding:7px 9px;font-size:.65rem}}
+
+/* Kenzora shared navigation: consistent desktop and mobile layout */
+header{position:relative;z-index:100}
+header .nav{position:relative;gap:18px}
+header .nav>nav{margin-left:auto;min-width:0}
+header nav ul{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1.05vw,16px);margin:0;padding:0;list-style:none;white-space:nowrap}
+header nav ul>li{list-style:none;flex:0 0 auto}
+header nav ul>li>a{display:inline-flex;align-items:center;font-size:clamp(.72rem,.82vw,.88rem);white-space:nowrap}
+header nav .dropdown summary{font-size:clamp(.72rem,.82vw,.88rem);white-space:nowrap}
+header nav .drop-panel{top:calc(100% + 10px);left:0;min-width:205px;white-space:normal}
+header nav .drop-panel a{display:block;font-size:.86rem}
+header nav .nav-action-item .nav-cta{padding:10px 13px;border-radius:999px;font-size:.73rem}
+header nav .nav-saved{padding:9px 2px;color:var(--navy);font-weight:600}
+header nav .nav-booking{background:#2563eb;color:#fff}
+header nav .nav-booking:hover{background:#174fc4}
+header .burger{flex:0 0 auto}
+@media(max-width:1150px){
+  header .burger{display:block}
+  header nav ul{display:none;position:absolute;top:74px;left:0;right:0;z-index:150;background:#fff;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:14px 18px 20px;border:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:0 18px 35px #07163420;white-space:normal;max-height:calc(100vh - 95px);overflow-y:auto}
+  header nav ul.open{display:flex}
+  header nav ul>li{width:100%;border-bottom:1px solid #edf1f7;padding:3px 0}
+  header nav ul>li:last-child{border-bottom:0}
+  header nav ul>li>a,header nav .dropdown summary{display:flex;width:100%;align-items:center;justify-content:space-between;padding:11px 8px;font-size:.92rem}
+  header nav .drop-panel{position:static;min-width:0;width:100%;margin:2px 0 8px;padding:6px 10px;border:0;border-radius:10px;background:#f5f7fb;box-shadow:none}
+  header nav .drop-panel a{text-align:left;padding:10px 12px;font-size:.88rem}
+  header nav .nav-action-item .nav-cta{display:flex;justify-content:center;margin:5px 0;padding:12px 16px}
+  header nav .nav-saved{justify-content:center;padding:12px 16px}
+}
+@media(max-width:900px){
+  header .nav{height:74px}
+  .kenzora-home header .nav{height:105px}
+  header nav ul{top:74px}
+  .kenzora-home header nav ul{top:105px}
+}
+@media(max-width:520px){
+  header .brand img{max-width:150px;object-fit:contain}
+  .kenzora-home header .brand img{height:90px}
+}
