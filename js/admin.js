@@ -160,7 +160,7 @@
               <span><i class="draft"></i>Drafts <b>${drafts}</b></span>
             </div>
           </div>`;
-
+        if(typeof window.KA_REFRESH_METRICS==='function')window.KA_REFRESH_METRICS();
       }
 
       function renderChecks() {
