@@ -201,3 +201,18 @@ body.ka-lightbox-open{overflow:hidden}
 /* Main vehicle gallery image */
 .ka-gallery-main-image{display:block;width:100%;max-height:640px;aspect-ratio:16/10;object-fit:contain;border-radius:12px;background:#dfe6f3}
 @media(max-width:520px){.ka-gallery-main-image{max-height:420px}}
+
+/* Accessible expandable vehicle photo gallery */
+.ka-gallery-open{position:relative;display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#dfe6f3;cursor:zoom-in;text-align:left}
+.ka-gallery-open .ka-gallery-main-image{width:100%;max-height:680px;aspect-ratio:16/10;object-fit:contain;transition:transform .25s ease}
+.ka-gallery-open:hover .ka-gallery-main-image{transform:scale(1.015)}
+.ka-gallery-open>span{position:absolute;right:14px;bottom:14px;padding:9px 13px;border:1px solid #ffffff70;border-radius:8px;background:#071b3acc;color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.01em}
+.ka-lightbox[hidden]{display:none!important}
+.ka-lightbox{position:fixed;z-index:10000;inset:0;display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;justify-items:center;gap:14px;padding:64px 24px 24px;background:rgba(3,9,22,.96);cursor:default}
+.ka-lightbox img{display:block;max-width:100%;max-height:calc(100vh - 100px);object-fit:contain;grid-column:2;grid-row:1}
+.ka-lightbox-close{position:absolute;top:16px;right:20px;width:44px;height:44px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:#fff;font-size:1.8rem;line-height:1;cursor:pointer}
+.ka-lightbox-nav{width:46px;height:46px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff18;color:#fff;font-size:2rem;line-height:1;cursor:pointer}
+.ka-lightbox-nav.prev{grid-column:1;grid-row:1}
+.ka-lightbox-nav.next{grid-column:3;grid-row:1}
+body.ka-lightbox-open{overflow:hidden}
+@media(max-width:600px){.ka-lightbox{grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;padding:65px 8px 12px}.ka-lightbox-nav{width:36px;height:36px;font-size:1.5rem}.ka-lightbox img{max-height:calc(100vh - 120px)}.ka-gallery-open>span{right:8px;bottom:8px;padding:7px 9px;font-size:.65rem}}
