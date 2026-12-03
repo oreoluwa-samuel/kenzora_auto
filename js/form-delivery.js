@@ -1,10 +1,10 @@
 /* Background form delivery to Kenzora Auto. FormSubmit requires one-time inbox activation. */
 (()=> {
- const endpoint='https://formsubmit.co/ajax/hello@kenzoraauto.com';
+ const endpoint='https://formsubmit.co/ajax/horeoluwahorlaiya@gmail.com';
  async function send(payload){
   const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
   let result={};try{result=await response.json()}catch(_){}
-  if(!response.ok||String(result.success)!=='true') throw new Error(result.message||'The message could not be submitted. Please try again or email hello@kenzoraauto.com.');
+  if(!response.ok||String(result.success)!=='true') throw new Error(result.message||'The message could not be submitted. Please try again or email horeoluwahorlaiya@gmail.com.');
   return result;
  }
  function statusNode(form){return form.querySelector('.msg')||form.querySelector('[aria-live="polite"]')}
@@ -15,7 +15,7 @@
  }
  function activationMessage(error){
   const m=String(error.message||error);
-  if(/activat|confirm/i.test(m)) return 'One-time setup: check hello@kenzoraauto.com for FormSubmit’s activation email and confirm the form. No enquiry has been marked as sent yet.';
+  if(/activat|confirm/i.test(m)) return 'One-time setup: check horeoluwahorlaiya@gmail.com for FormSubmit’s activation email and confirm the form. No enquiry has been marked as sent yet.';
   return m;
  }
  document.querySelectorAll('form[data-mail]').forEach(form=>form.addEventListener('submit',async event=>{
@@ -41,7 +41,7 @@
   try{
    const links=[];
    if(files.length){
-    if(typeof CLOUDINARY==='undefined'||!CLOUDINARY.cloudName||!CLOUDINARY.preset) throw new Error('Photo upload is not configured. Please remove the selected photos and email them separately to hello@kenzoraauto.com.');
+    if(typeof CLOUDINARY==='undefined'||!CLOUDINARY.cloudName||!CLOUDINARY.preset) throw new Error('Photo upload is not configured. Please remove the selected photos and email them separately to horeoluwahorlaiya@gmail.com.');
     for(const file of files){
      const fd=new FormData();fd.append('file',file);fd.append('upload_preset',CLOUDINARY.preset);
      const up=await fetch('https://api.cloudinary.com/v1_1/'+CLOUDINARY.cloudName+'/image/upload',{method:'POST',body:fd});
