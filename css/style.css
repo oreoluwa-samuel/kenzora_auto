@@ -254,3 +254,8 @@ header .burger{flex:0 0 auto}
   header .brand img{max-width:150px;object-fit:contain}
   .kenzora-home header .brand img{height:90px}
 }
+
+/* Keep the three primary customer actions grouped and in the requested order. */
+header nav ul>li.nav-action-item:has(.nav-saved){order:1}
+header nav ul>li.nav-action-item:has(.nav-sell){order:2}
+header nav ul>li.nav-action-item:has(.nav-booking){order:3}
