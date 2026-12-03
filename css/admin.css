@@ -163,3 +163,26 @@ body:has(#app){background:var(--ka-bg)!important;color:var(--ka-text);font-famil
 .ka-login-bottom a{color:#e8edf7;text-decoration:none;border-bottom:1px solid #3dd8dc;padding-bottom:3px}
 .ka-login-bottom a:hover{color:#3dd8dc}
 @media(max-width:600px){.ka-login-wrap{padding:14px;min-height:100svh}.ka-login{width:100%;padding:36px 24px 25px;border-radius:19px}.ka-login-brand img{width:136px;height:69px}.ka-login-bottom{flex-direction:column;align-items:center;gap:12px}}
+
+/* Vehicle editor modal: remove the trailing blank area and give the actions a deliberate footer. */
+.ka-modal-card{padding:0}
+.ka-modal-card>form{display:block;gap:0;margin:0;padding:0}
+.ka-modal-card>form>.ka-form-message{display:block;margin:0;padding:0 28px;min-height:0}
+.ka-modal-card>form>.ka-modal-actions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  min-height:0;
+  margin:0;
+  padding:16px 28px;
+  background:#f6f8fc;
+  border-top:1px solid #e6ebf3;
+  color:#52627a;
+}
+.ka-modal-card>form>.ka-modal-actions .ka-secondary,
+.ka-modal-card>form>.ka-modal-actions .ka-primary{margin:0}
+@media(max-width:520px){
+  .ka-modal-card>form>.ka-modal-actions{padding:14px 17px}
+  .ka-modal-card>form>.ka-form-message{padding-left:17px;padding-right:17px}
+}
