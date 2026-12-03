@@ -186,3 +186,51 @@ body:has(#app){background:var(--ka-bg)!important;color:var(--ka-text);font-famil
   .ka-modal-card>form>.ka-modal-actions{padding:14px 17px}
   .ka-modal-card>form>.ka-form-message{padding-left:17px;padding-right:17px}
 }
+
+
+/* Final cleanup for the vehicle editor: the action bar is the true bottom edge of the dialog. */
+.ka-modal-card{
+  display:flex;
+  flex-direction:column;
+  padding:0!important;
+  padding-bottom:0!important;
+  overflow:hidden;
+}
+.ka-modal-card>form{
+  display:flex!important;
+  flex-direction:column;
+  flex:0 0 auto;
+  width:100%;
+  min-height:0;
+  margin:0!important;
+  padding:0!important;
+  gap:0!important;
+  background:#fff;
+}
+.ka-modal-card>form>.ka-form-message{
+  flex:0 0 auto;
+  min-height:0!important;
+  margin:0!important;
+}
+.ka-modal-card>form>footer.ka-modal-actions{
+  box-sizing:border-box;
+  display:flex!important;
+  flex:0 0 auto;
+  width:100%;
+  min-height:64px;
+  align-items:center;
+  justify-content:flex-end;
+  margin:0!important;
+  padding:14px 28px!important;
+  border:0;
+  border-top:1px solid #e5eaf2;
+  border-radius:0 0 17px 17px;
+  background:#f3f6fb!important;
+}
+.ka-modal-card>form>footer.ka-modal-actions .ka-secondary,
+.ka-modal-card>form>footer.ka-modal-actions .ka-primary{
+  margin:0!important;
+}
+@media(max-width:520px){
+  .ka-modal-card>form>footer.ka-modal-actions{padding:13px 17px!important}
+}
