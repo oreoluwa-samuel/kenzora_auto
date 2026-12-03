@@ -2,7 +2,15 @@
 (()=> {
  const endpoint='https://formsubmit.co/ajax/horeoluwahorlaiya@gmail.com';
  async function send(payload){
-  const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
+  let response;
+  try{
+   response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+  }catch(error){
+   if(error.name==='AbortError') throw new Error('The email service took too long to respond. Please try again, or email horeoluwahorlaiya@gmail.com directly.');
+   throw new Error('Could not connect to the email service. Please check your connection and try again, or email horeoluwahorlaiya@gmail.com directly.');
+  }finally{clearTimeout(timeout)}
   let result={};try{result=await response.json()}catch(_){}
   if(!response.ok||String(result.success)!=='true') throw new Error(result.message||'The message could not be submitted. Please try again or email horeoluwahorlaiya@gmail.com.');
   return result;
