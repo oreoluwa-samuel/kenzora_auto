@@ -28,6 +28,21 @@ document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{
   document.querySelectorAll('[data-brand]').forEach(card=>card.classList.toggle('hide',c.dataset.f!=='all'&&card.dataset.brand!==c.dataset.f));
 }));
 // Contact page: topic selection, message length and copy email.
-const contactForm=document.querySelector('#modern-contact-form');if(contactForm){const topics=document.querySelectorAll('.contact-topics button');topics.forEach(button=>button.addEventListener('click',()=>{topics.forEach(item=>{item.classList.remove('selected');item.setAttribute('aria-pressed','false')});button.classList.add('selected');button.setAttribute('aria-pressed','true');contactForm.elements.subject.value=button.dataset.topic}));const message=document.querySelector('#contact-message'),counter=document.querySelector('#message-count');message.addEventListener('input',()=>{counter.textContent=message.value.length});const copy=document.querySelector('#copy-email'),status=document.querySelector('#copy-status');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('hello@kenzoraauto.com');status.textContent='Copied!'}catch(e){status.textContent='Select the email address above to copy it.'}})}
+const contactForm=document.querySelector('#modern-contact-form');if(contactForm){const topics=document.querySelectorAll('.contact-topics button');topics.forEach(button=>button.addEventListener('click',()=>{topics.forEach(item=>{item.classList.remove('selected');item.setAttribute('aria-pressed','false')});button.classList.add('selected');button.setAttribute('aria-pressed','true');contactForm.elements.subject.value=button.dataset.topic}));const message=document.querySelector('#contact-message'),counter=document.querySelector('#message-count');message.addEventListener('input',()=>{counter.textContent=message.value.length});const copy=document.querySelector('#copy-email'),status=document.querySelector('#copy-status');copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('horeoluwahorlaiya@gmail.com');status.textContent='Copied!'}catch(e){status.textContent='Select the email address above to copy it.'}})}
 
-const kcCopy=document.querySelector('#kc-copy');if(kcCopy)kcCopy.addEventListener('click',async()=>{const status=document.querySelector('#kc-copy-status');try{await navigator.clipboard.writeText('hello@kenzoraauto.com');status.textContent='Email copied.'}catch(e){status.textContent='Select the email address above to copy it.'}});
+const kcCopy=document.querySelector('#kc-copy');if(kcCopy)kcCopy.addEventListener('click',async()=>{const status=document.querySelector('#kc-copy-status');try{await navigator.clipboard.writeText('horeoluwahorlaiya@gmail.com');status.textContent='Email copied.'}catch(e){status.textContent='Select the email address above to copy it.'}});
+
+
+// Keep the published contact address consistent across every page.
+const KENZORA_CONTACT_EMAIL='horeoluwahorlaiya@gmail.com';
+document.querySelectorAll('a[href^="mailto:"]').forEach(link=>{
+  link.href='mailto:'+KENZORA_CONTACT_EMAIL;
+  if(link.textContent.includes('hello@kenzoraauto.com')) link.textContent=KENZORA_CONTACT_EMAIL;
+});
+document.querySelectorAll('form[data-mail]').forEach(form=>form.dataset.mail=KENZORA_CONTACT_EMAIL);
+const emailWalker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let emailNode;
+while((emailNode=emailWalker.nextNode())){
+  const tag=emailNode.parentElement?.tagName;
+  if(tag!=='SCRIPT'&&tag!=='STYLE') emailNode.nodeValue=emailNode.nodeValue.replace(/hello@kenzoraauto\.com/gi,KENZORA_CONTACT_EMAIL);
+}
