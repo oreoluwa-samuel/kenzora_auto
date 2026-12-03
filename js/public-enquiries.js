@@ -5,7 +5,7 @@
  const root=document.querySelector('#vehicle-detail');if(!root)return;
  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  async function deliver(payload){
-  const response=await fetch('https://formsubmit.co/ajax/hello@kenzoraauto.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+  const response=await fetch('https://formsubmit.co/ajax/horeoluwahorlaiya@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
   let result={};try{result=await response.json()}catch(_){}
   if(!response.ok||String(result.success)!=='true')throw new Error(result.message||'Unable to send the enquiry.');
  }
@@ -27,7 +27,7 @@
      catch(logError){console.warn('Email sent, but dashboard logging was unavailable:',logError);}
     }
     status.textContent='Thank you — your enquiry has been sent to Kenzora Auto. Our team will follow up with you.';form.reset();
-   }catch(err){console.error(err);status.textContent=/activat|confirm/i.test(String(err.message))?'One-time setup: check hello@kenzoraauto.com for the form activation email. Your enquiry has not yet been marked as sent.':(err.message||'We could not send your enquiry. Please try again or email hello@kenzoraauto.com.');}
+   }catch(err){console.error(err);status.textContent=/activat|confirm/i.test(String(err.message))?'One-time setup: check horeoluwahorlaiya@gmail.com for the form activation email. Your enquiry has not yet been marked as sent.':(err.message||'We could not send your enquiry. Please try again or email horeoluwahorlaiya@gmail.com.');}
    finally{button.disabled=false;button.textContent='Send enquiry';}
   };
  }
