@@ -16,7 +16,7 @@
   await F.addDoc(F.collection(db,'enquiries'),record);
  }
  async function notify(payload){
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
   try{
    const response=await fetch('https://formsubmit.co/ajax/horeoluwahorlaiya@gmail.com',{
     method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
