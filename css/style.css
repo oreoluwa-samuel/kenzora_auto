@@ -271,3 +271,10 @@ header nav ul>li.nav-action-item:has(.nav-booking){order:3}
 .kenzora-whatsapp-icon{width:28px;height:28px;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:17px;line-height:1}
 .kenzora-whatsapp-label{font-size:.92rem}
 @media(max-width:600px){.kenzora-whatsapp-float{right:16px;bottom:16px;padding:13px;border-radius:50%;width:54px;height:54px;justify-content:center}.kenzora-whatsapp-label{display:none}}
+
+
+/* Visible loading spinner while customer forms are submitting */
+button.is-submitting{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:wait;opacity:.88}
+button.is-submitting::after{content:"";display:inline-block;width:15px;height:15px;flex:0 0 15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:kenzora-submit-spin .7s linear infinite}
+@keyframes kenzora-submit-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){button.is-submitting::after{animation-duration:1.8s}}
