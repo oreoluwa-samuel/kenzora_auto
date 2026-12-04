@@ -19,14 +19,14 @@
   side.appendChild(form);
   form.onsubmit=async e=>{
    e.preventDefault();const button=form.querySelector('button'),status=form.querySelector('.ka-public-status'),data=Object.fromEntries(new FormData(form));
-   button.disabled=true;button.textContent='Sending…';status.textContent='Sending your enquiry securely…';
+   button.disabled=true;button.textContent='Sending…';status.textContent='';
    try{
     await deliver({...data,vehicleName:vehicle,vehicleId:id,vehiclePrice:Number(price)||'',_subject:'Kenzora Auto — Vehicle enquiry: '+vehicle,_replyto:data.email});
     if(cfg){
      try{const [A,F]=await Promise.all([fb('app'),fb('firestore')]);const app=A.getApps().length?A.getApp():A.initializeApp(cfg),db=F.getFirestore(app);await F.addDoc(F.collection(db,'enquiries'),{...data,vehicleId:id,vehicleName:vehicle,vehiclePrice:Number(price)||null,status:'pending',createdAt:Date.now(),source:'vehicle-detail'});}
      catch(logError){console.warn('Email sent, but dashboard logging was unavailable:',logError);}
     }
-    status.textContent='Thank you — your enquiry has been sent to Kenzora Auto. Our team will follow up with you.';form.reset();
+    status.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.';form.reset();
    }catch(err){console.error(err);status.textContent=/activat|confirm/i.test(String(err.message))?'One-time setup: check horeoluwahorlaiya@gmail.com for the form activation email. Your enquiry has not yet been marked as sent.':(err.message||'We could not send your enquiry. Please try again or email horeoluwahorlaiya@gmail.com.');}
    finally{button.disabled=false;button.textContent='Send enquiry';}
   };
