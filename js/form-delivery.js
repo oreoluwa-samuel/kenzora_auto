@@ -1,55 +1,90 @@
-/* Background form delivery to Kenzora Auto. FormSubmit requires one-time inbox activation. */
+/* Kenzora Auto public forms: save customer records to Firestore first, then notify by email. */
 (()=> {
- const endpoint='https://formsubmit.co/ajax/horeoluwahorlaiya@gmail.com';
- async function send(payload){
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),60000);
-  let response;
-  try{
-   response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
-  }catch(error){
-   if(error.name==='AbortError') throw new Error('We could not confirm whether your message was received. Please avoid submitting again immediately. If you need help, contact horeoluwahorlaiya@gmail.com.');
-   throw new Error('Could not connect to the email service. Please check your connection and try again, or email horeoluwahorlaiya@gmail.com directly.');
-  }finally{clearTimeout(timeout)}
-  let result={};try{result=await response.json()}catch(_){}
-  if(!response.ok||String(result.success)!=='true') throw new Error(result.message||'The message could not be submitted. Please try again or email horeoluwahorlaiya@gmail.com.');
-  return result;
+ const cfg=typeof FIREBASE_CONFIG!=='undefined'?FIREBASE_CONFIG:null;
+ const V='10.12.2',fb=n=>import('https://www.gstatic.com/firebasejs/'+V+'/firebase-'+n+'.js');
+ let dbPromise;
+ async function getDb(){
+  if(!cfg)throw new Error('The customer enquiry service is not configured. Please contact Kenzora Auto directly.');
+  if(!dbPromise)dbPromise=Promise.all([fb('app'),fb('firestore')]).then(([A,F])=>{
+   const app=A.getApps().length?A.getApp():A.initializeApp(cfg);
+   return {db:F.getFirestore(app),F};
+  });
+  return dbPromise;
  }
- function statusNode(form){return form.querySelector('.msg')||form.querySelector('[aria-live="polite"]')}
- function setBusy(form,busy,label){
+ async function saveRecord(record){
+  const {db,F}=await getDb();
+  await F.addDoc(F.collection(db,'enquiries'),record);
+ }
+ async function notify(payload){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+  try{
+   const response=await fetch('https://formsubmit.co/ajax/horeoluwahorlaiya@gmail.com',{
+    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload),signal:controller.signal
+   });
+   let result={};try{result=await response.json()}catch(_){}
+   if(!response.ok||String(result.success)!=='true')throw new Error(result.message||'Email notification was not confirmed.');
+  }finally{clearTimeout(timer)}
+ }
+ const statusNode=form=>form.querySelector('.msg')||form.querySelector('[aria-live="polite"]');
+ function setBusy(form,busy){
   const button=form.querySelector('button[type="submit"]');if(!button)return;
   if(busy){if(!button.disabled)button.dataset.originalLabel=button.textContent;button.disabled=true;button.classList.add('is-submitting');button.setAttribute('aria-busy','true')}
   else{button.disabled=false;button.classList.remove('is-submitting');button.removeAttribute('aria-busy');if(button.dataset.originalLabel)button.textContent=button.dataset.originalLabel}
  }
- function activationMessage(error){
-  const m=String(error.message||error);
-  if(/activat|confirm/i.test(m)) return 'One-time setup: check horeoluwahorlaiya@gmail.com for FormSubmit’s activation email and confirm the form. No enquiry has been marked as sent yet.';
-  return m;
+ function common(data,source,details,message){
+  return {name:String(data.name||''),email:String(data.email||''),phone:String(data.phone||''),message:String(message||data.message||'Customer enquiry'),vehicleId:String(data.vehicleId||''),vehicleName:String(data.vehicleName||''),vehiclePrice:data.vehiclePrice==null||data.vehiclePrice===''?null:Number(data.vehiclePrice)||null,status:'pending',createdAt:Date.now(),source,details:details||{}};
+ }
+ function notifyInBackground(payload){
+  notify(payload).catch(error=>console.warn('Customer record saved, but email notification was not confirmed:',error));
+ }
+ function success(form,message,extra){
+  const node=statusNode(form);if(node)node.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.'+(extra||'');
+  form.reset();
+ }
+ function error(form,error){
+  const node=statusNode(form);if(node)node.textContent=error?.message||'We could not save your request. Please try again or contact horeoluwahorlaiya@gmail.com.';
  }
  document.querySelectorAll('form[data-mail]').forEach(form=>form.addEventListener('submit',async event=>{
   event.preventDefault();
-  const data=Object.fromEntries(new FormData(form).entries());
-  const message=statusNode(form);
-  if(message)message.textContent='';
+  const data=Object.fromEntries(new FormData(form).entries()),node=statusNode(form);
+  if(node)node.textContent='';
   setBusy(form,true);
   try{
-   const subject=data.subject||'Website enquiry';
-   await send({...data,_subject:'Kenzora Auto — '+subject,_replyto:data.email||''});
-   if(message)message.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.';
-   form.reset();
-  }catch(error){console.error('Kenzora form delivery:',error);if(message)message.textContent=activationMessage(error)}
+   const isSignup=form.closest('body')&&location.pathname.toLowerCase().endsWith('signup.html');
+   const isBooking=form.closest('#book-viewing');
+   const source=isSignup?'signup':isBooking?'book-viewing':'contact';
+   const details={};
+   if(isSignup){
+    details.consent=form.querySelector('[name="consent"]')?.checked===true;
+    if(!details.consent)throw new Error('Please confirm that you would like to receive updates.');
+   }
+   if(isBooking){
+    details.preferredDate=String(data['preferred date']||'');
+    details.preferredTime=String(data['preferred time']||'');
+    details.vehicle=String(data.vehicle||'');
+   }else if(!isSignup){
+    details.subject=String(data.subject||'General enquiry');
+   }
+   const message=isSignup?'Customer requested Kenzora Auto updates.':isBooking?(data.message||'Customer requested a vehicle viewing.'):data.message;
+   const record=common(data,source,details,message);
+   await saveRecord(record);
+   const subject=isSignup?'New Kenzora Auto signup':isBooking?'New Book a Viewing request':'New Kenzora Auto website enquiry';
+   notifyInBackground({...data,_subject:subject,_replyto:data.email||''});
+   success(form);
+  }catch(err){console.error('Kenzora form submission:',err);error(form,err)}
   finally{setBusy(form,false)}
  }));
  const sell=document.querySelector('#sell-form');
  if(sell)sell.addEventListener('submit',async event=>{
   event.preventDefault();
-  const message=statusNode(sell),data=Object.fromEntries(new FormData(sell).entries()),files=[...(sell.querySelector('#photos')?.files||[])];
-  if(message)message.textContent='';
+  const data=Object.fromEntries(new FormData(sell).entries()),files=[...(sell.querySelector('#photos')?.files||[])];
+  const node=statusNode(sell);if(node)node.textContent='';
   setBusy(sell,true);
   try{
    const links=[];
    if(files.length){
-    if(typeof CLOUDINARY==='undefined'||!CLOUDINARY.cloudName||!CLOUDINARY.preset) throw new Error('Photo upload is not configured. Please remove the selected photos and email them separately to horeoluwahorlaiya@gmail.com.');
+    if(typeof CLOUDINARY==='undefined'||!CLOUDINARY.cloudName||!CLOUDINARY.preset)throw new Error('Photo upload is not configured. Please try again without photos or contact our team.');
     for(const file of files){
      const fd=new FormData();fd.append('file',file);fd.append('upload_preset',CLOUDINARY.preset);
      const up=await fetch('https://api.cloudinary.com/v1_1/'+CLOUDINARY.cloudName+'/image/upload',{method:'POST',body:fd});
@@ -57,10 +92,19 @@
      links.push(result.secure_url);
     }
    }
-   await send({...data,photos:links.join('\n'),_subject:'Kenzora Auto — Vehicle sale enquiry',_replyto:data.Email||''});
-   if(message)message.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.'+(links.length?' Your photos were attached as secure links.':'');
-   sell.reset();
-  }catch(error){console.error('Kenzora vehicle sale form:',error);if(message)message.textContent=activationMessage(error)}
+   const details={
+    address:String(data.Address||''),city:String(data.City||''),state:String(data['State or region']||''),
+    postalCode:String(data['Postal code']||''),country:String(data.Country||''),year:String(data.Year||''),
+    make:String(data.Make||''),model:String(data.Model||''),trim:String(data.Trim||''),
+    mileage:String(data.Mileage||''),vin:String(data.VIN||''),titleStatus:String(data['Title status']||''),
+    askingPrice:String(data['Asking price USD']||''),photos:links
+   };
+   const message=[data['Damage and problems'],data['Additional details']].filter(Boolean).join('\n\n');
+   const record=common({name:data['Full name'],email:data.Email,phone:data.Phone},'sell-your-car',details,message||'Vehicle sale enquiry');
+   await saveRecord(record);
+   notifyInBackground({...data,photos:links.join('\n'),_subject:'Kenzora Auto — Vehicle sale enquiry',_replyto:data.Email||''});
+   success(sell,'',links.length?' Your vehicle photos were uploaded and attached to your enquiry.':'');
+  }catch(err){console.error('Kenzora vehicle sale submission:',err);error(sell,err)}
   finally{setBusy(sell,false)}
  });
 })();
