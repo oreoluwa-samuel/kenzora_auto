@@ -18,8 +18,8 @@
  function statusNode(form){return form.querySelector('.msg')||form.querySelector('[aria-live="polite"]')}
  function setBusy(form,busy,label){
   const button=form.querySelector('button[type="submit"]');if(!button)return;
-  if(busy){if(!button.disabled)button.dataset.originalLabel=button.textContent;button.disabled=true}
-  else{button.disabled=false;if(button.dataset.originalLabel)button.textContent=button.dataset.originalLabel}
+  if(busy){if(!button.disabled)button.dataset.originalLabel=button.textContent;button.disabled=true;button.classList.add('is-submitting');button.setAttribute('aria-busy','true')}
+  else{button.disabled=false;button.classList.remove('is-submitting');button.removeAttribute('aria-busy');if(button.dataset.originalLabel)button.textContent=button.dataset.originalLabel}
  }
  function activationMessage(error){
   const m=String(error.message||error);
