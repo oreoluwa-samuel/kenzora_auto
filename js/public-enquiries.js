@@ -13,12 +13,14 @@
   const {db,F}=await dbPromise;
   await F.addDoc(F.collection(db,'enquiries'),record);
  }
- function notify(payload){
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
-  fetch('https://formsubmit.co/ajax/horeoluwahorlaiya@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal})
-   .then(async response=>{let result={};try{result=await response.json()}catch(_){}if(!response.ok||String(result.success)!=='true')throw new Error(result.message||'Email notification was not confirmed.')})
-   .catch(error=>console.warn('Vehicle enquiry saved, but email notification was not confirmed:',error))
-   .finally(()=>clearTimeout(timer));
+ async function notify(payload){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+  try{
+   const response=await fetch('https://formsubmit.co/ajax/horeoluwahorlaiya@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+   let result={};try{result=await response.json()}catch(_){}
+   if(!response.ok||String(result.success)!=='true')throw new Error(result.message||'Email notification was not confirmed.');
+   return result;
+  }finally{clearTimeout(timer)}
  }
  function mount(){
   const side=root.querySelector('.dside');if(!side||side.querySelector('#ka-public-enquiry'))return;
@@ -35,8 +37,14 @@
    try{
     const record={name:String(data.name||''),email:String(data.email||''),phone:String(data.phone||''),message:String(data.message||''),vehicleId:String(id),vehicleName:String(vehicle),vehiclePrice:Number(price)||null,status:'pending',createdAt:Date.now(),source:'vehicle-detail',details:{}};
     await saveRecord(record);
-    notify({...data,vehicleName:vehicle,vehicleId:id,vehiclePrice:Number(price)||'',_subject:'Kenzora Auto — Vehicle enquiry: '+vehicle,_replyto:data.email});
-    status.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.';
+    let emailNote='';
+    try{
+     await notify({...data,vehicleName:vehicle,vehicleId:id,vehiclePrice:Number(price)||'',_subject:'Kenzora Auto — Vehicle enquiry: '+vehicle,_replyto:data.email});
+    }catch(emailError){
+     console.error('Kenzora vehicle email notification failed after Firebase save:',emailError);
+     emailNote=' Your enquiry is saved, but the email notification could not be sent right now. Our team can still see your request.';
+    }
+    status.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.'+emailNote;
     form.reset();
    }catch(err){console.error('Kenzora vehicle enquiry:',err);status.textContent=err.message||'We could not save your enquiry. Please try again or email horeoluwahorlaiya@gmail.com.';}
    finally{button.disabled=false;button.classList.remove('is-submitting');button.removeAttribute('aria-busy');button.textContent='Send enquiry';}
