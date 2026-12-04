@@ -19,7 +19,7 @@
   side.appendChild(form);
   form.onsubmit=async e=>{
    e.preventDefault();const button=form.querySelector('button'),status=form.querySelector('.ka-public-status'),data=Object.fromEntries(new FormData(form));
-   button.disabled=true;button.textContent='Sending…';status.textContent='';
+   button.disabled=true;button.classList.add('is-submitting');button.setAttribute('aria-busy','true');status.textContent='';
    try{
     await deliver({...data,vehicleName:vehicle,vehicleId:id,vehiclePrice:Number(price)||'',_subject:'Kenzora Auto — Vehicle enquiry: '+vehicle,_replyto:data.email});
     if(cfg){
@@ -28,7 +28,7 @@
     }
     status.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.';form.reset();
    }catch(err){console.error(err);status.textContent=/activat|confirm/i.test(String(err.message))?'One-time setup: check horeoluwahorlaiya@gmail.com for the form activation email. Your enquiry has not yet been marked as sent.':(err.message||'We could not send your enquiry. Please try again or email horeoluwahorlaiya@gmail.com.');}
-   finally{button.disabled=false;button.textContent='Send enquiry';}
+   finally{button.disabled=false;button.classList.remove('is-submitting');button.removeAttribute('aria-busy');button.textContent='Send enquiry';}
   };
  }
  new MutationObserver(mount).observe(root,{childList:true,subtree:true});mount();
