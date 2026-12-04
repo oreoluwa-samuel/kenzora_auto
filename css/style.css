@@ -218,7 +218,7 @@ body.ka-lightbox-open{overflow:hidden}
 @media(max-width:600px){.ka-lightbox{grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;padding:65px 8px 12px}.ka-lightbox-nav{width:36px;height:36px;font-size:1.5rem}.ka-lightbox img{max-height:calc(100vh - 120px)}.ka-gallery-open>span{right:8px;bottom:8px;padding:7px 9px;font-size:.65rem}}
 
 /* Kenzora shared navigation: consistent desktop and mobile layout */
-header{position:relative;z-index:100}
+header{position:sticky;top:0;z-index:500;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .nav{position:relative;gap:18px}
 header .nav>nav{margin-left:auto;min-width:0}
 header nav ul{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1.05vw,16px);margin:0;padding:0;list-style:none;white-space:nowrap}
