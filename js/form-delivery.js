@@ -3,12 +3,12 @@
  const endpoint='https://formsubmit.co/ajax/horeoluwahorlaiya@gmail.com';
  async function send(payload){
   const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),20000);
+  const timeout=setTimeout(()=>controller.abort(),60000);
   let response;
   try{
    response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
   }catch(error){
-   if(error.name==='AbortError') throw new Error('The email service took too long to respond. Please try again, or email horeoluwahorlaiya@gmail.com directly.');
+   if(error.name==='AbortError') throw new Error('We could not confirm whether your message was received. Please avoid submitting again immediately. If you need help, contact horeoluwahorlaiya@gmail.com.');
    throw new Error('Could not connect to the email service. Please check your connection and try again, or email horeoluwahorlaiya@gmail.com directly.');
   }finally{clearTimeout(timeout)}
   let result={};try{result=await response.json()}catch(_){}
@@ -18,8 +18,8 @@
  function statusNode(form){return form.querySelector('.msg')||form.querySelector('[aria-live="polite"]')}
  function setBusy(form,busy,label){
   const button=form.querySelector('button[type="submit"]');if(!button)return;
-  if(busy){button.dataset.originalLabel=button.textContent;button.disabled=true;button.textContent=label||'Sending…'}
-  else{button.disabled=false;button.textContent=button.dataset.originalLabel||'Send'}
+  if(busy){if(!button.disabled)button.dataset.originalLabel=button.textContent;button.disabled=true}
+  else{button.disabled=false;if(button.dataset.originalLabel)button.textContent=button.dataset.originalLabel}
  }
  function activationMessage(error){
   const m=String(error.message||error);
@@ -30,12 +30,12 @@
   event.preventDefault();
   const data=Object.fromEntries(new FormData(form).entries());
   const message=statusNode(form);
-  if(message)message.textContent='Sending your message securely…';
-  setBusy(form,true,'Sending…');
+  if(message)message.textContent='';
+  setBusy(form,true);
   try{
    const subject=data.subject||'Website enquiry';
    await send({...data,_subject:'Kenzora Auto — '+subject,_replyto:data.email||''});
-   if(message)message.textContent='Thank you — your message has been sent to Kenzora Auto. Our team will get back to you.';
+   if(message)message.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.';
    form.reset();
   }catch(error){console.error('Kenzora form delivery:',error);if(message)message.textContent=activationMessage(error)}
   finally{setBusy(form,false)}
@@ -44,8 +44,8 @@
  if(sell)sell.addEventListener('submit',async event=>{
   event.preventDefault();
   const message=statusNode(sell),data=Object.fromEntries(new FormData(sell).entries()),files=[...(sell.querySelector('#photos')?.files||[])];
-  if(message)message.textContent='Preparing your vehicle enquiry…';
-  setBusy(sell,true,'Sending…');
+  if(message)message.textContent='';
+  setBusy(sell,true);
   try{
    const links=[];
    if(files.length){
@@ -58,7 +58,7 @@
     }
    }
    await send({...data,photos:links.join('\n'),_subject:'Kenzora Auto — Vehicle sale enquiry',_replyto:data.Email||''});
-   if(message)message.textContent='Thank you — your vehicle enquiry has been sent to Kenzora Auto.'+(links.length?' Your photos were attached as secure links.':'');
+   if(message)message.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.'+(links.length?' Your photos were attached as secure links.':'');
    sell.reset();
   }catch(error){console.error('Kenzora vehicle sale form:',error);if(message)message.textContent=activationMessage(error)}
   finally{setBusy(sell,false)}
