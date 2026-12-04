@@ -35,8 +35,8 @@
  function common(data,source,details,message){
   return {name:String(data.name||''),email:String(data.email||''),phone:String(data.phone||''),message:String(message||data.message||'Customer enquiry'),vehicleId:String(data.vehicleId||''),vehicleName:String(data.vehicleName||''),vehiclePrice:data.vehiclePrice==null||data.vehiclePrice===''?null:Number(data.vehiclePrice)||null,status:'pending',createdAt:Date.now(),source,details:details||{}};
  }
- function notifyInBackground(payload){
-  notify(payload).catch(error=>console.warn('Customer record saved, but email notification was not confirmed:',error));
+ async function sendNotification(payload){
+  return notify(payload);
  }
  function success(form,message,extra){
   const node=statusNode(form);if(node)node.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.'+(extra||'');
@@ -70,8 +70,13 @@
    const record=common(data,source,details,message);
    await saveRecord(record);
    const subject=isSignup?'New Kenzora Auto signup':isBooking?'New Book a Viewing request':'New Kenzora Auto website enquiry';
-   notifyInBackground({...data,_subject:subject,_replyto:data.email||''});
-   success(form);
+   try{
+    await sendNotification({...data,_subject:subject,_replyto:data.email||''});
+    success(form);
+   }catch(emailError){
+    console.error('Kenzora email notification failed after Firebase save:',emailError);
+    success(form,'',' Your request is saved, but the email notification could not be sent right now. Our team can still see your request.');
+   }
   }catch(err){console.error('Kenzora form submission:',err);error(form,err)}
   finally{setBusy(form,false)}
  }));
@@ -102,8 +107,13 @@
    const message=[data['Damage and problems'],data['Additional details']].filter(Boolean).join('\n\n');
    const record=common({name:data['Full name'],email:data.Email,phone:data.Phone},'sell-your-car',details,message||'Vehicle sale enquiry');
    await saveRecord(record);
-   notifyInBackground({...data,photos:links.join('\n'),_subject:'Kenzora Auto — Vehicle sale enquiry',_replyto:data.Email||''});
-   success(sell,'',links.length?' Your vehicle photos were uploaded and attached to your enquiry.':'');
+   try{
+    await sendNotification({...data,photos:links.join('\n'),_subject:'Kenzora Auto — Vehicle sale enquiry',_replyto:data.Email||''});
+    success(sell,'',links.length?' Your vehicle photos were uploaded and attached to your enquiry.':'');
+   }catch(emailError){
+    console.error('Kenzora sell-your-car email notification failed after Firebase save:',emailError);
+    success(sell,'',' Your vehicle enquiry is saved, but the email notification could not be sent right now. Our team can still see your submission.');
+   }
   }catch(err){console.error('Kenzora vehicle sale submission:',err);error(sell,err)}
   finally{setBusy(sell,false)}
  });
