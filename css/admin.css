@@ -234,3 +234,8 @@ body:has(#app){background:var(--ka-bg)!important;color:var(--ka-text);font-famil
 @media(max-width:520px){
   .ka-modal-card>form>footer.ka-modal-actions{padding:13px 17px!important}
 }
+
+/* Keep the full admin navigation accessible when the sidebar is taller than the screen. */
+.ka-sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#526b91 #0b1f42}
+.ka-sidebar::-webkit-scrollbar{width:6px}
+.ka-sidebar::-webkit-scrollbar-thumb{background:#526b91;border-radius:8px}
