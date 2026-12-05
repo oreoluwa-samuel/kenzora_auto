@@ -24,3 +24,26 @@
 .ka-signout-button{display:inline-flex;align-items:center;gap:10px;padding:10px 15px;border:1px solid #f0c9c5;border-radius:9px;background:#fff;color:#b42318;font:600 .68rem 'Poppins',sans-serif;cursor:pointer}
 .ka-signout-button:hover{background:#fff0ee}
 @media(max-width:520px){.ka-profile-account,.ka-profile-signout{padding:17px;align-items:flex-start}.ka-profile-state{font-size:.53rem}.ka-profile-panel form{padding:19px 17px}.ka-profile-signout{flex-direction:column}.ka-signout-button{width:100%;justify-content:center}}
+
+
+/* Business management extensions */
+#ka-business-view{display:grid;gap:18px}#ka-business-view[hidden]{display:none}
+#ka-business-nav{padding-top:12px;border-top:1px solid #ffffff18;margin-top:12px}
+.ka-business-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}
+.ka-business-form label,.ka-business-dialog label{display:grid;gap:7px;font-size:.68rem;color:#52627a;font-weight:600}
+.ka-business-form input,.ka-business-form select,.ka-business-form textarea,.ka-business-dialog input{width:100%;min-width:0;padding:11px 12px;border:1px solid #dfe6f0;border-radius:8px;font:400 .72rem 'Poppins',sans-serif;background:#fff}
+.ka-business-form label:has([type=file]),.ka-business-form label:has(textarea){grid-column:1/-1}
+.ka-business-form .ka-inline-check{display:flex;align-items:center;gap:9px}.ka-business-form .ka-inline-check input{width:auto}
+.ka-business-form>button,.ka-business-form>p{grid-column:1/-1}
+.ka-business-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ka-business-cards article{border:1px solid #e7ecf3;border-radius:11px;overflow:hidden;min-width:0}
+.ka-business-cards img{width:100%;height:150px;object-fit:cover;background:#f2f4f8}
+.ka-business-cards article>div{padding:12px}.ka-business-cards p,.ka-review-list p{font-size:.68rem;color:#75839a}
+.ka-danger{border:1px solid #f0c9c5;background:#fff;color:#b42318;border-radius:8px;padding:8px 10px;cursor:pointer}
+.ka-business-modal{position:fixed;inset:0;z-index:10000;background:#081a35a8;display:grid;place-items:center;padding:16px}
+.ka-business-dialog{width:min(100%,480px);max-height:90vh;overflow:auto;background:#fff;border-radius:14px;padding:22px;display:grid;gap:13px}
+.ka-business-dialog h2,.ka-business-dialog p{margin:0}.ka-business-actions{display:flex;justify-content:flex-end;gap:9px}
+.ka-profit-loss{color:#b42318}.ka-review-list article{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #edf0f5}
+.ka-contact-actions{display:flex;gap:7px;flex-wrap:wrap}.ka-contact-actions a{font-size:.63rem;padding:7px 9px;border:1px solid #dfe6f0;border-radius:7px;text-decoration:none;white-space:nowrap}
+@media(max-width:760px){.ka-business-form{grid-template-columns:1fr}.ka-business-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ka-review-list article{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:480px){.ka-business-cards{grid-template-columns:1fr}.ka-business-cards img{height:190px}.ka-extra-panel{padding:14px}.ka-table{min-width:760px}.ka-business-dialog{padding:17px}}
