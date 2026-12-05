@@ -1,0 +1,12 @@
+/* Public, published-only restoration gallery and customer testimonials. */
+(()=>{'use strict';
+const cfg=typeof FIREBASE_CONFIG!=='undefined'?FIREBASE_CONFIG:null;if(!cfg)return;
+const version='10.12.2',escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(async()=>{try{const [App,Store]=await Promise.all([import('https://www.gstatic.com/firebasejs/'+version+'/firebase-app.js'),import('https://www.gstatic.com/firebasejs/'+version+'/firebase-firestore.js')]);const app=App.getApps().length?App.getApp():App.initializeApp(cfg),db=Store.getFirestore(app);
+const [g,t]=await Promise.all([Store.getDocs(Store.query(Store.collection(db,'restorationGallery'),Store.where('published','==',true))),Store.getDocs(Store.query(Store.collection(db,'testimonials'),Store.where('published','==',true)))]);
+const gallery=g.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)),reviews=t.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+const galleryRoot=document.querySelector('#ka-public-gallery'),reviewRoot=document.querySelector('#ka-public-testimonials');
+if(galleryRoot){galleryRoot.innerHTML=gallery.length?'<div class="ka-public-gallery-grid">'+gallery.map(x=>'<article class="ka-public-gallery-card"><img src="'+escape(x.imageUrl)+'" alt="'+escape(x.title)+'" loading="lazy"><div><span class="ka-stage">'+escape(x.stage||'Restoration')+'</span><h3>'+escape(x.title)+'</h3><p>'+escape(x.description||'')+'</p></div></article>').join('')+'</div>':'<p class="ka-public-empty">Restoration stories will be featured here as projects are completed.</p>';}
+if(reviewRoot){reviewRoot.innerHTML=reviews.length?'<div class="ka-public-review-grid">'+reviews.map(x=>'<article class="ka-public-review"><div class="ka-public-stars" aria-label="'+Number(x.rating||5)+' out of 5 stars">'+('★'.repeat(Math.max(1,Math.min(5,Number(x.rating)||5))))+'</div><blockquote>“'+escape(x.quote)+'”</blockquote><b>'+escape(x.name)+'</b>'+(x.vehicle?'<small>'+escape(x.vehicle)+'</small>':'')+'</article>').join('')+'</div>':'<p class="ka-public-empty">Customer feedback will appear here as verified testimonials are shared.</p>';}
+}catch(e){console.warn('Public showcase content could not be loaded:',e);}})();
+})();
