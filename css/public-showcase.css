@@ -1,0 +1,13 @@
+/* Public restoration gallery and testimonials */
+.ka-public-showcase{padding:76px 0}.ka-public-showcase.alt{background:#f6f8fb}
+.ka-public-showcase .ka-showcase-heading{text-align:center;max-width:720px;margin:0 auto 32px}
+.ka-public-showcase .ka-showcase-heading h2{margin:8px 0 12px;color:#0b1f42}
+.ka-public-gallery-grid,.ka-public-review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.ka-public-gallery-card,.ka-public-review{overflow:hidden;background:#fff;border:1px solid #e7ecf3;border-radius:14px}
+.ka-public-gallery-card img{display:block;width:100%;height:220px;object-fit:cover;background:#edf1f6}
+.ka-public-gallery-card>div{padding:18px}.ka-public-gallery-card h3{margin:7px 0;color:#0b1f42}.ka-public-gallery-card p{color:#68778d;font-size:.9rem}
+.ka-stage{display:inline-block;text-transform:uppercase;letter-spacing:.1em;font-size:.65rem;font-weight:700;color:#2864e8}
+.ka-public-review{padding:24px}.ka-public-stars{color:#d49a20;letter-spacing:3px}.ka-public-review blockquote{margin:14px 0 20px;color:#435168;line-height:1.75}.ka-public-review>b{display:block;color:#0b1f42}.ka-public-review small{display:block;margin-top:5px;color:#75839a}
+.ka-public-empty{text-align:center;color:#75839a;padding:24px}
+@media(max-width:800px){.ka-public-gallery-grid,.ka-public-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ka-public-showcase{padding:54px 0}}
+@media(max-width:540px){.ka-public-gallery-grid,.ka-public-review-grid{grid-template-columns:1fr}.ka-public-gallery-card img{height:210px}.ka-public-review{padding:19px}}
