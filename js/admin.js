@@ -241,6 +241,7 @@
               if(!confirm('Relist this vehicle and clear its completed-sale record?'))return;
               try{
                 await Store.updateDoc(Store.doc(db,'cars',car.id),{status:'available',salePrice:Store.deleteField(),soldAt:Store.deleteField()});
+                try{await Store.addDoc(Store.collection(db,'activityLogs'),{action:'Relisted vehicle',detail:[car.year,car.make,car.model].filter(Boolean).join(' ')+' returned to available inventory',actor:Auth.getAuth(app).currentUser?.email||'Administrator',createdAt:Date.now()});}catch(logError){console.warn('Activity log not saved:',logError);}
                 await refresh();window.dispatchEvent(new Event('ka-admin-data-changed'));
               }catch(error){alert('Could not relist vehicle: '+error.message);}
             }else{
