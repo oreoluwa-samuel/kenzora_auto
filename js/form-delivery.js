@@ -53,7 +53,8 @@
   try{
    const isSignup=form.closest('body')&&location.pathname.toLowerCase().endsWith('signup.html');
    const isBooking=form.closest('#book-viewing');
-   const source=isSignup?'signup':isBooking?'book-viewing':'contact';
+   const isInvestment=form.id==='investment-interest-form';
+   const source=isSignup?'signup':isBooking?'book-viewing':isInvestment?'investment-interest':'contact';
    const details={};
    if(isSignup){
     details.consent=form.querySelector('[name="consent"]')?.checked===true;
@@ -63,13 +64,16 @@
     details.preferredDate=String(data['preferred date']||'');
     details.preferredTime=String(data['preferred time']||'');
     details.vehicle=String(data.vehicle||'');
+   }else if(isInvestment){
+    details.subject='Investment interest';
+    details.investmentAmount=String(data.investmentAmount||'');
    }else if(!isSignup){
     details.subject=String(data.subject||'General enquiry');
    }
-   const message=isSignup?'Customer requested Kenzora Auto updates.':isBooking?(data.message||'Customer requested a vehicle viewing.'):data.message;
+   const message=isSignup?'Customer requested Kenzora Auto updates.':isBooking?(data.message||'Customer requested a vehicle viewing.'):isInvestment?(data.message||'Customer submitted an investment enquiry.'):data.message;
    const record=common(data,source,details,message);
    await saveRecord(record);
-   const subject=isSignup?'New Kenzora Auto signup':isBooking?'New Book a Viewing request':'New Kenzora Auto website enquiry';
+   const subject=isSignup?'New Kenzora Auto signup':isBooking?'New Book a Viewing request':isInvestment?'New Kenzora Auto investment enquiry':'New Kenzora Auto website enquiry';
    try{
     await sendNotification({...data,_subject:subject,_replyto:data.email||''});
     success(form);
