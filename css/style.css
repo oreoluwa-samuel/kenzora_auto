@@ -314,3 +314,9 @@ button.is-submitting::after{content:"";display:inline-block;width:15px;height:15
 .faq-page-section .faq-list .faq-item:last-child{border-bottom:0;}
 .faq-page-section .faq-list .faq-q{padding:0;text-align:left;}
 .faq-page-section .faq-list .faq-a p{padding:12px 38px 0 0;margin:0;}
+
+.footer-social-icons{display:flex;align-items:center;gap:15px;margin-left:2px;}
+.footer-social .social-logo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;color:#a9b8d6;transition:color .18s ease,transform .18s ease;}
+.footer-social .social-logo svg{display:block;width:23px;height:23px;}
+.footer-social .social-logo:hover{color:#fff;transform:translateY(-2px);}
+@media(max-width:600px){.footer-social{gap:12px}.footer-social-icons{gap:12px}.footer-social .social-logo{width:28px;height:28px}}
