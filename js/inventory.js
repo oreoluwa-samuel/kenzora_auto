@@ -96,7 +96,6 @@ loadCars().then(CARS=>{
   let ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.content=desc;
   let canonical=document.querySelector('link[rel="canonical"]');const canonicalUrl=location.origin+location.pathname+'?id='+encodeURIComponent(v.id);if(canonical)canonical.href=canonicalUrl;let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=v.sample?'noindex,follow':'index,follow';
   det.innerHTML=`<div class="vehicle-detail-wrap">
-   <nav class="vehicle-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="inventory.html">Inventory</a><span>/</span><span>${esc(title)}</span></nav>
    ${v.sample?'<div class="sample-notice"><strong>Illustrative listing:</strong> this vehicle, price and specification are an example, not a confirmed vehicle currently offered for sale.</div>':''}
    <section class="vehicle-profile-heading"><div><p class="eyebrow">A CLOSER LOOK AT THIS VEHICLE</p><h1>${esc(title)}</h1><div class="vehicle-profile-chips"><span>${esc(v.year)}</span><span>${num(v.odometer)} miles</span><span>${esc(v.transmission||'Transmission not specified')}</span><span>${esc(titleStatus)}</span></div></div><button class="ka-save-car vehicle-save" type="button" data-save-car="${esc(v.id)}">♡ Save vehicle</button></section>
    <div class="vehicle-profile-layout">
