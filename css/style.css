@@ -296,3 +296,15 @@ button.is-submitting::after{content:"";display:inline-block;width:15px;height:15
 .process-hero-points b{font-size:.75rem;color:#a9c4ff;font-weight:700}
 @media(max-width:900px){.standalone-faq{grid-template-columns:1fr;gap:30px}.faq-intro{position:static}.faq-help-card{max-width:520px}}
 @media(max-width:600px){.faq-page-section{padding:52px 0 68px}.faq-page-section .faq-list{padding:6px 18px}.faq-page-section .faq-list details{padding:18px 0}}
+
+/* FAQ accordion interaction and styling, adapted from Cedar Bloom Wellness. */
+.faq-list .faq-item{border-bottom:1px solid #dce4ef;}
+.faq-list .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 8px;text-align:left;background:transparent;border:0;border-radius:10px;color:var(--navy);font:600 .98rem 'Poppins',sans-serif;cursor:pointer;}
+.faq-list .faq-q:hover{background:#f6f8fc;}
+.faq-list .faq-q:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+.faq-list .faq-q .chev{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e8f0ff;color:var(--blue);font-size:1.2rem;font-weight:500;line-height:1;transition:transform .2s ease,background .2s ease;}
+.faq-list .faq-item.open .faq-q .chev{background:var(--blue);color:#fff;}
+.faq-list .faq-a{max-height:0;overflow:hidden;transition:max-height .28s ease;color:var(--mut);}
+.faq-list .faq-item.open .faq-a{max-height:600px;}
+.faq-list .faq-a p{padding:0 48px 18px 8px;font-size:.91rem;line-height:1.75;color:var(--mut);}
+@media(prefers-reduced-motion:reduce){.faq-list .faq-a,.faq-list .faq-q .chev{transition:none;}}
