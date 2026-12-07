@@ -53,3 +53,9 @@
 .ka-table td select[data-enq-status]:focus{outline:0;border-color:#2864e8;box-shadow:0 0 0 3px #2864e81a;}
 .ka-table td select[data-enq-status] option{font:500 13px 'Poppins',sans-serif;padding:8px;}
 @media(max-width:760px){.ka-table td select[data-enq-status]{min-width:116px;width:116px;}}
+
+/* Customer enquiries page status selector (data-lead) */
+.ka-table td select.ka-status-select{display:block;width:132px;min-width:132px;max-width:132px;height:40px;padding:8px 30px 8px 11px;border:1px solid #d5dfed;border-radius:9px;background-color:#fff;color:#203451;font:600 .68rem 'Poppins',sans-serif;line-height:1.2;box-sizing:border-box;white-space:nowrap;cursor:pointer;}
+.ka-table td select.ka-status-select:focus{outline:0;border-color:#2864e8;box-shadow:0 0 0 3px #2864e81a;}
+.ka-table td select.ka-status-select option{font:500 13px 'Poppins',sans-serif;padding:8px;}
+@media(max-width:760px){.ka-table td select.ka-status-select{width:132px;min-width:132px;}}
