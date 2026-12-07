@@ -65,7 +65,7 @@
     details.preferredTime=String(data['preferred time']||'');
     details.vehicle=String(data.vehicle||'');
    }else if(isInvestment){
-    details.subject='Investment interest';
+    details.subject='Investment enquiry';
    }else if(!isSignup){
     details.subject=String(data.subject||'General enquiry');
    }
