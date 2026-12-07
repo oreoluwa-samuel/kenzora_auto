@@ -308,3 +308,9 @@ button.is-submitting::after{content:"";display:inline-block;width:15px;height:15
 .faq-list .faq-item.open .faq-a{max-height:600px;}
 .faq-list .faq-a p{padding:0 48px 18px 8px;font-size:.91rem;line-height:1.75;color:var(--mut);}
 @media(prefers-reduced-motion:reduce){.faq-list .faq-a,.faq-list .faq-q .chev{transition:none;}}
+
+/* Preserve the original FAQ list spacing with clickable question rows. */
+.faq-page-section .faq-list .faq-item{padding:21px 0;border-bottom:1px solid #dce4ef;}
+.faq-page-section .faq-list .faq-item:last-child{border-bottom:0;}
+.faq-page-section .faq-list .faq-q{padding:0;text-align:left;}
+.faq-page-section .faq-list .faq-a p{padding:12px 38px 0 0;margin:0;}
