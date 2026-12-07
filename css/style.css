@@ -431,3 +431,26 @@ button.is-submitting::after{content:"";display:inline-block;width:15px;height:15
  .vehicle-spec-list>div strong{max-width:65%;}
  .vehicle-spec-list>div span{max-width:35%;}
 }
+
+
+/* Keep the vehicle enquiry panel in its own column without covering details. */
+.vehicle-profile-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(250px,310px)!important;gap:20px!important;align-items:start!important;overflow:visible!important;}
+.vehicle-profile-main{min-width:0!important;width:100%!important;}
+.vehicle-enquiry-card{position:static!important;top:auto!important;align-self:start!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;padding:17px!important;gap:10px!important;z-index:auto!important;}
+.vehicle-enquiry-card .eyebrow{font-size:.66rem!important;margin:0!important;}
+.vehicle-enquiry-card .vehicle-price{font-size:1.7rem!important;margin:1px 0!important;}
+.vehicle-enquiry-card>p:not(.eyebrow){font-size:.82rem!important;line-height:1.5!important;}
+.vehicle-enquiry-card .btn{min-height:42px!important;padding:10px 12px!important;font-size:.82rem!important;}
+.vehicle-enquiry-card .vehicle-phone{font-size:.88rem!important;}
+.vehicle-dealer-location{padding:11px!important;gap:5px!important;}
+.vehicle-dealer-location strong{font-size:.86rem!important;}
+.vehicle-dealer-location small{font-size:.72rem!important;line-height:1.45!important;}
+@media(max-width:900px){
+ .vehicle-profile-layout{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;}
+ .vehicle-enquiry-card{grid-column:1!important;grid-row:1!important;position:static!important;max-width:none!important;}
+ .vehicle-profile-main{grid-column:1!important;grid-row:2!important;}
+}
+@media(max-width:600px){
+ .vehicle-enquiry-card{padding:14px!important;}
+ .vehicle-enquiry-card .vehicle-price{font-size:1.55rem!important;}
+}
