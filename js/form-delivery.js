@@ -66,7 +66,6 @@
     details.vehicle=String(data.vehicle||'');
    }else if(isInvestment){
     details.subject='Investment interest';
-    details.investmentAmount=String(data.investmentAmount||'');
    }else if(!isSignup){
     details.subject=String(data.subject||'General enquiry');
    }
