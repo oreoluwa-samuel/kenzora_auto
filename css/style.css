@@ -406,3 +406,28 @@ button.is-submitting::after{content:"";display:inline-block;width:15px;height:15
 .vehicle-dealer-location{margin-top:22px;padding:16px;border-radius:14px;background:#f4f7fc;}
 @media(max-width:980px){.search-bar{grid-template-columns:repeat(2,minmax(0,1fr));}.search-bar>.btn,.search-bar>.inventory-clear{width:100%;}.filter-more{min-height:44px;}}
 @media(max-width:760px){.search-bar{grid-template-columns:1fr;}.filter-more{justify-content:flex-start;padding:12px 14px;}.filter-more[open]>div.inventory-extra-filters{position:static;width:100%;grid-column:1/-1;margin-top:10px;box-shadow:none;}.vehicle-profile-heading{padding:22px;align-items:flex-start;flex-direction:column;}.vehicle-profile-layout{grid-template-columns:1fr;}.vehicle-enquiry-card{position:static;order:-1;}.vehicle-price{font-size:1.9rem;}}
+
+
+/* Vehicle detail layout correction: reserve a real column for the enquiry card
+   and prevent long specifications from forcing horizontal page overflow. */
+#vehicle-detail,.vehicle-detail-wrap,.vehicle-profile-layout,.vehicle-profile-main,
+.vehicle-content-panel,.vehicle-spec-list,.vehicle-spec-list>div{min-width:0;max-width:100%;box-sizing:border-box;}
+.vehicle-profile-layout{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(280px,350px)!important;gap:26px!important;align-items:start!important;width:100%;overflow:visible;}
+.vehicle-profile-main{grid-column:1;grid-row:1;width:100%;}
+.vehicle-enquiry-card{grid-column:2;grid-row:1;align-self:start;position:sticky;top:100px;min-width:0;width:100%;box-sizing:border-box;z-index:1;}
+.vehicle-spec-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;}
+.vehicle-spec-list>div{min-width:0;overflow-wrap:anywhere;}
+.vehicle-spec-list>div strong{min-width:0;max-width:62%;overflow-wrap:anywhere;word-break:break-word;}
+.vehicle-spec-list>div span{min-width:0;max-width:38%;overflow-wrap:anywhere;}
+.vehicle-content-panel{overflow:hidden;}
+#vehicle-detail{overflow-x:clip;}
+@media(max-width:1100px){
+ .vehicle-profile-layout{grid-template-columns:minmax(0,1fr)!important;gap:20px!important;}
+ .vehicle-profile-main{grid-column:1;grid-row:2;}
+ .vehicle-enquiry-card{grid-column:1;grid-row:1;position:static;order:0;width:100%;max-width:none;}
+}
+@media(max-width:600px){
+ .vehicle-spec-list{grid-template-columns:minmax(0,1fr);}
+ .vehicle-spec-list>div strong{max-width:65%;}
+ .vehicle-spec-list>div span{max-width:35%;}
+}
