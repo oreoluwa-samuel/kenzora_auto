@@ -504,3 +504,33 @@ html,body{max-width:100%;overflow-x:clip;}
 @media(max-width:480px){
  .vehicle-grid{grid-template-columns:minmax(0,1fr)!important;}
 }
+
+
+/* Compact vehicle page spacing — cache-busted release. */
+.vehicle-detail-wrap{padding-top:16px!important;padding-bottom:38px!important;}
+.vehicle-profile-heading{margin:4px 0 12px!important;gap:10px!important;}
+.vehicle-profile-chips{margin-top:8px!important;gap:5px!important;}
+.vehicle-profile-layout{gap:12px!important;}
+.vehicle-profile-main{gap:12px!important;}
+.vehicle-gallery-card,.vehicle-content-panel,.vehicle-transparency-note{border-radius:14px!important;}
+.vehicle-gallery-card{padding:12px!important;}
+.vehicle-content-panel{padding:14px!important;}
+.vehicle-gallery-heading{margin:0 0 8px!important;}
+.vehicle-gallery-tabs{margin-bottom:8px!important;}
+.vehicle-gallery-main{min-height:220px!important;}
+.vehicle-spec-grid{gap:0 14px!important;}
+.vehicle-spec-grid>div{padding:8px 0!important;}
+.vehicle-spec-list>div{padding:7px 0!important;}
+.vehicle-history-grid{gap:8px!important;margin-top:9px!important;}
+.vehicle-history-grid article{padding:11px!important;}
+.vehicle-transparency-note{padding:13px 15px!important;}
+.vehicle-enquiry-card{padding:14px!important;gap:8px!important;border-radius:14px!important;}
+.vehicle-enquiry-card .vehicle-price{font-size:1.55rem!important;}
+.vehicle-enquiry-card .btn{min-height:38px!important;padding:8px 10px!important;}
+.vehicle-dealer-location{padding:10px!important;}
+.vehicle-grid{gap:12px!important;row-gap:14px!important;}
+.vehicle-card{border-radius:13px!important;}
+.vehicle-card img{height:175px!important;}
+.vehicle-body{padding:14px!important;}
+@media(max-width:900px){.vehicle-profile-layout{gap:12px!important;}}
+@media(max-width:600px){.vehicle-detail-wrap{padding:12px 10px 28px!important;}.vehicle-grid{gap:10px!important;}}
