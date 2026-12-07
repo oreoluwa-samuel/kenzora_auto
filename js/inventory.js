@@ -1,45 +1,109 @@
-// Inventory list (filters, sort, pagination) and vehicle detail page
-const PER=12,$=s=>document.querySelector(s),money=n=>'$'+Number(n||0).toLocaleString('en-US'),nm=v=>`${v.year} ${v.make} ${v.model}${v.trim?' '+v.trim:''}`;
-const PHONE='0703 394 6148',TEL='07033946148',WA='2347033946148',num=n=>Number(n||0).toLocaleString();
-const ph=t=>`<div class="ph"><span>${t}</span><small>Photo coming soon</small></div>`;
-const cover=v=>{const p=(v.after&&v.after[0])||(v.before&&v.before[0]);return p?`<img src="${cl(p,700)}" alt="${nm(v)}" loading="lazy">`:ph(v.make)};
+// Kenzora inventory search, filters, saved vehicles and customer-facing vehicle profiles.
+const PER=12,$=s=>document.querySelector(s),money=n=>'$'+Number(n||0).toLocaleString('en-US'),num=n=>Number(n||0).toLocaleString('en-US');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=v=>[`${v.year||''} ${v.make||''} ${v.model||''}`,v.trim].filter(Boolean).join(' ').trim();
+const PHONE='0703 394 6148',TEL='07033946148',WA='2347033946148',EMAIL='horeoluwahorlaiya@gmail.com',DEALER_AREA='Williamstown, New Jersey';
+const ph=t=>`<div class="ph vehicle-photo-placeholder"><span>${esc(t||'Vehicle')}</span><small>Photos will be added when available</small></div>`;
+const cover=v=>{const p=(v.after&&v.after[0])||(v.before&&v.before[0]);return p?`<img src="${esc(cl(p,700))}" alt="${esc(nm(v))}" loading="lazy">`:ph(v.make)};
+const readSaved=()=>{try{return JSON.parse(localStorage.getItem('kenzoraSavedCars')||'[]').map(String)}catch(e){return[]}};
+const writeSaved=ids=>localStorage.setItem('kenzoraSavedCars',JSON.stringify(ids));
 loadCars().then(CARS=>{
-const grid=$('#vehicle-grid');
-if(grid){
-  const q=new URLSearchParams(location.search),f=$('#inventory-search');let page=1;
-  for(const [k,v] of q)if(f&&f.elements[k])f.elements[k].value=v;
-  const render=()=>{
-    const d=Object.fromEntries(new FormData(f)),mod=(d.model||'').toLowerCase().trim();
-    let r=CARS.filter(v=>(!d.make||v.make===d.make)&&(!mod||nm(v).toLowerCase().includes(mod))&&(!d.price||v.price<=+d.price)&&(!d.year||v.year>=+d.year));
-    const s=$('#sort').value;if(s==='price-low')r.sort((a,b)=>a.price-b.price);if(s==='price-high')r.sort((a,b)=>b.price-a.price);if(s==='year')r.sort((a,b)=>b.year-a.year);
-    const pages=Math.max(1,Math.ceil(r.length/PER));page=Math.min(page,pages);const sl=r.slice((page-1)*PER,page*PER);
-    $('#result-count').textContent=r.length?`Showing ${(page-1)*PER+1} – ${(page-1)*PER+sl.length} of ${r.length} results`:'';
-    $('#empty-inventory').hidden=r.length>0;
-    grid.innerHTML=sl.map(v=>`<article class="vcard"><div class="vimg">${cover(v)}<span class="vbadge">Rebuilt</span><button class="ka-save-car" type="button" data-save-car="${v.id}" aria-label="Save ${nm(v)}">♡</button>${v.sample?'<span class="vsample">Sample</span>':''}</div><div class="vinfo"><h3>${nm(v)}</h3><ul><li>⏱ ${num(v.odometer)} Miles</li><li>⛽ ${v.fuel}</li><li>⚙ ${v.transmission}</li></ul><div class="vfoot"><b>${money(v.price)}</b><a href="vehicle.html?id=${v.id}">View Details ↗</a></div></div></article>`).join('');
-    grid.querySelectorAll('[data-save-car]').forEach(btn=>{const ids=JSON.parse(localStorage.getItem('kenzoraSavedCars')||'[]').map(String);const saved=ids.includes(String(btn.dataset.saveCar));btn.classList.toggle('saved',saved);btn.textContent=saved?'♥':'♡';btn.addEventListener('click',()=>{let list=JSON.parse(localStorage.getItem('kenzoraSavedCars')||'[]').map(String);const id=String(btn.dataset.saveCar);list=list.includes(id)?list.filter(x=>x!==id):[...list,id];localStorage.setItem('kenzoraSavedCars',JSON.stringify(list));btn.classList.toggle('saved',list.includes(id));btn.textContent=list.includes(id)?'♥':'♡';});});$('#pager').innerHTML=pages<2?'':`<button ${page==1?'disabled':''} data-p="${page-1}">← Previous</button>`+Array.from({length:pages},(_,i)=>`<button class="${i+1==page?'on':''}" data-p="${i+1}">${i+1}</button>`).join('')+`<button ${page==pages?'disabled':''} data-p="${page+1}">Next →</button>`;
-  };
-  $('#pager').addEventListener('click',e=>{const p=e.target.dataset.p;if(p){page=+p;render();scrollTo({top:$('#result-count').offsetTop-120,behavior:'smooth'})}});
-  f.addEventListener('submit',e=>{e.preventDefault();page=1;render()});$('#sort').addEventListener('change',()=>{page=1;render()});render();
-}
-const det=$('#vehicle-detail');
-if(det){
-  const v=CARS.find(c=>String(c.id)===new URLSearchParams(location.search).get('id'));
-  if(!v)det.innerHTML='<div class="wrap" style="padding:80px 0"><h1>Vehicle not found</h1><p>It may have been sold.</p><p><a class="btn" href="inventory.html">Back to inventory</a></p></div>';
-  else{
-    document.title=nm(v)+' | Kenzora Auto';
-    const sets={After:v.after||[],Before:v.before||[]},first=sets.After.length?'After':'Before';
-    const rows=[['Stock #',v.stock],['VIN',v.vin||'Provided on request'],['Odometer',num(v.odometer)+' mi'],['Primary damage',v.primaryDamage],['Secondary damage',v.secondaryDamage],['Estimated retail value',v.estRetail?money(v.estRetail)+' (clean title)':''],['Cylinders',v.cylinders],['Color',v.color],['Interior color',v.interiorColor],['Has key',v.hasKey],['Engine type',v.engine],['Transmission',v.transmission],['Vehicle type',v.vehicleType],['Drivetrain',v.drivetrain],['Fuel',v.fuel],['Body style',v.body],['Doors',v.doors],['Title',v.title||'Rebuilt'],['Location',v.location]].filter(r=>r[1]);
-    const subj=encodeURIComponent('Offer / enquiry: '+nm(v));
-    det.innerHTML=`<div class="wrap"><p class="crumb"><a href="index.html">Home</a> / <a href="inventory.html">Inventory</a> / ${nm(v)}</p>
-    ${v.sample?'<p class="sample-notice"><strong>Sample listing:</strong> details, price and photos are illustrative and not a confirmed vehicle for sale.</p>':''}
-    <div class="dhead"><div><h1>${nm(v)}</h1><div class="chips2"><span>📅 ${v.year}</span><span>⏱ ${num(v.odometer)} miles</span><span>⚙ ${v.transmission}</span><span>⛽ ${v.fuel}</span></div></div><div class="dprice"><b>${money(v.price)}</b><a href="mailto:hello@kenzoraauto.com?subject=${subj}">🏷 Make an offer</a><button class="ka-save-car ka-detail-save" type="button" data-save-car="${v.id}">♡ Save vehicle</button><a class="btn" href="contact.html?vehicle=${encodeURIComponent(nm(v))}#book-viewing">Book a Viewing</a></div></div>
-    <div class="dlayout"><div><div class="tabs"><button class="chip ${first=='After'?'on':''}" data-t="After">After restoration (${sets.After.length})</button><button class="chip ${first=='Before'?'on':''}" data-t="Before">Before: at auction (${sets.Before.length})</button></div>
-    <div class="gmain" id="gmain"></div><div class="gthumbs" id="gthumbs"></div><div class="ka-lightbox" id="ka-lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded vehicle photos"><button class="ka-lightbox-close" type="button" data-lightbox-close aria-label="Close expanded photo">×</button><button class="ka-lightbox-nav prev" type="button" data-lightbox-prev aria-label="Previous photo">‹</button><img id="ka-lightbox-image" alt="Expanded vehicle photo"><button class="ka-lightbox-nav next" type="button" data-lightbox-next aria-label="Next photo">›</button></div>
-    <h2>Vehicle Details</h2><div class="ov">${rows.map(([k,x])=>`<div><span>${k}</span><b>${x}</b></div>`).join('')}</div>
-    ${v.highlights?`<h2>Highlights</h2><p>${v.highlights}</p>`:''}${v.notes?`<h2>Notes</h2><p>${v.notes}</p>`:''}
-    <h2>Repair History</h2><div class="card"><p><b>Original damage:</b> ${v.primaryDamage}</p>${v.repair?`<p><b>Work done:</b> ${v.repair}</p>`:''}<p style="margin-top:8px">Every Kenzora vehicle gets a multi-stage inspection, road test and diagnostic scan, with a 3–6 month limited warranty on engine, transmission and electricals.</p></div></div>
-    <aside class="dside"><h3>Kenzora Auto</h3><p>Horvion Enterprise</p><a class="btn" href="tel:${TEL}">📞 ${PHONE}</a><a class="btn out" href="https://wa.me/${WA}?text=${subj}">Chat via WhatsApp ↗</a><a class="btn out" href="contact.html">Send a message</a></aside></div></div>`;
-    let cur=first,idx=0;const lightbox=$('#ka-lightbox');const updateLightbox=()=>{if(!lightbox.hidden){$('#ka-lightbox-image').src=cl(sets[cur][idx],1800);$('#ka-lightbox-image').alt=nm(v)+' '+cur+' photo '+(idx+1)}};const closeLightbox=()=>{lightbox.hidden=true;document.body.classList.remove('ka-lightbox-open')};const show=()=>{const a=sets[cur];$('#gmain').innerHTML=a.length?`<button type="button" class="ka-gallery-open" data-gallery-open aria-label="Expand vehicle photo"><img class="ka-gallery-main-image" src="${cl(a[idx],1400)}" alt="${nm(v)} ${cur}"><span>Click to Expand ↗</span></button>${a.length>1?'<button class="gn gp" type="button" aria-label="Previous photo">‹</button><button class="gn gx" type="button" aria-label="Next photo">›</button>':''}`:ph(cur);$('#gthumbs').innerHTML=a.map((p,i)=>`<img class="${i==idx?'on':''}" data-i="${i}" src="${cl(p,200)}" alt="Vehicle photo ${i+1}">`).join('');updateLightbox()};
-    det.addEventListener('click',e=>{const t=e.target.closest('button')||e.target;if(t.dataset.saveCar){let list=JSON.parse(localStorage.getItem('kenzoraSavedCars')||'[]').map(String);const id=String(t.dataset.saveCar);list=list.includes(id)?list.filter(x=>x!==id):[...list,id];localStorage.setItem('kenzoraSavedCars',JSON.stringify(list));t.classList.toggle('saved',list.includes(id));t.textContent=list.includes(id)?'♥ Saved':'♡ Save vehicle';return;}if(t.dataset.t){cur=t.dataset.t;idx=0;det.querySelectorAll('.tabs .chip').forEach(c=>c.classList.toggle('on',c===t));show();return;}if(t.hasAttribute('data-gallery-open')){lightbox.hidden=false;document.body.classList.add('ka-lightbox-open');updateLightbox();return;}if(t.hasAttribute('data-lightbox-close')||t===lightbox){closeLightbox();return;}if(t.hasAttribute('data-lightbox-prev')){idx=(idx-1+sets[cur].length)%sets[cur].length;show();return;}if(t.hasAttribute('data-lightbox-next')){idx=(idx+1)%sets[cur].length;show();return;}if(t.dataset.i!==undefined){idx=Number(t.dataset.i);show();return;}if(t.classList.contains('gx')){idx=(idx+1)%sets[cur].length;show();return;}if(t.classList.contains('gp')){idx=(idx-1+sets[cur].length)%sets[cur].length;show();return;}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lightbox.hidden)closeLightbox();if(!lightbox.hidden&&e.key==='ArrowRight'){idx=(idx+1)%sets[cur].length;show()}if(!lightbox.hidden&&e.key==='ArrowLeft'){idx=(idx-1+sets[cur].length)%sets[cur].length;show()}});show();
+ const grid=$('#vehicle-grid');
+ if(grid){
+  const form=$('#inventory-search'),q=new URLSearchParams(location.search),make=form?.elements.make,model=form?.elements.model,price=form?.elements.price,year=form?.elements.year,sort=$('#sort'),count=$('#result-count'),empty=$('#empty-inventory'),pager=$('#pager');
+  let page=1;
+  // Only show makes that actually exist in the currently loaded inventory.
+  if(make){
+   const selected=q.get('make')||'';
+   const makes=[...new Set(CARS.map(v=>v.make).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+   make.innerHTML='<option value="">Any make</option>'+makes.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+   if(selected&&!makes.some(m=>m.toLowerCase()===selected.toLowerCase()))make.insertAdjacentHTML('beforeend',`<option value="${esc(selected)}">${esc(selected)}</option>`);
   }
-}});
+  for(const [k,val] of q)if(form&&form.elements[k])form.elements[k].value=val;
+  if(model)model.placeholder='Any model (e.g. Camry, X5, Q50)';
+  const clearForm=()=>{form.reset();page=1;render();history.replaceState({},'',location.pathname)};
+  const render=()=>{
+   const d=Object.fromEntries(new FormData(form)),tokens=String(d.model||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
+   let results=CARS.filter(v=>{
+    const text=[v.year,v.make,v.model,v.trim,v.body,v.fuel,v.title,v.stock].join(' ').toLowerCase();
+    return (!d.make||String(v.make||'').toLowerCase()===d.make.toLowerCase())
+     &&(!tokens.length||tokens.every(t=>text.includes(t)))
+     &&(!d.price||Number(v.price||0)<=Number(d.price))
+     &&(!d.year||Number(v.year||0)>=Number(d.year));
+   });
+   const sortValue=sort?.value||'default';
+   if(sortValue==='price-low')results.sort((a,b)=>Number(a.price||0)-Number(b.price||0));
+   if(sortValue==='price-high')results.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
+   if(sortValue==='year')results.sort((a,b)=>Number(b.year||0)-Number(a.year||0));
+   const pages=Math.max(1,Math.ceil(results.length/PER));page=Math.min(page,pages);
+   const shown=results.slice((page-1)*PER,page*PER);
+   if(count)count.textContent=CARS.length? (results.length?`Showing ${(page-1)*PER+1}–${(page-1)*PER+shown.length} of ${results.length} vehicles`:`No vehicles match your search. ${CARS.length} vehicle(s) currently listed.`):'';
+   if(empty){
+    empty.hidden=results.length>0;
+    const h=empty.querySelector('h3'),p=empty.querySelector('p'),cta=empty.querySelector('a');
+    if(!CARS.length){
+     if(h)h.textContent=window.KENZORA_INVENTORY_ERROR?'Inventory temporarily unavailable':'No vehicles currently listed';
+     if(p)p.textContent=window.KENZORA_INVENTORY_ERROR?'We are having trouble loading the inventory. Please contact our team for assistance.':'Our available vehicle listings will appear here. Contact us and tell us what you are looking for.';
+     if(cta)cta.textContent='Contact Kenzora Auto';
+    }else{
+     if(h)h.textContent='No vehicles match those filters';
+     if(p)p.textContent='Try another make, model, year or price, or clear your filters to see all available vehicles.';
+     if(cta)cta.textContent='Clear all filters';
+    }
+    if(cta){cta.href=CARS.length?'#inventory-search':'contact.html';cta.onclick=CARS.length?(e=>{e.preventDefault();clearForm()}):null;}
+   }
+   grid.innerHTML=shown.map(v=>`<article class="vcard"><div class="vimg">${cover(v)}<span class="vbadge">${esc(v.title||'Rebuilt title')}</span><button class="ka-save-car ${readSaved().includes(String(v.id))?'saved':''}" type="button" data-save-car="${esc(v.id)}" aria-label="Save ${esc(nm(v))}">${readSaved().includes(String(v.id))?'♥':'♡'}</button>${v.sample?'<span class="vsample">Illustrative listing</span>':''}</div><div class="vinfo"><p class="vehicle-card-kicker">${esc(v.year)} · ${esc(v.body||'Vehicle')}</p><h3>${esc(nm(v))}</h3><ul><li>◷ ${num(v.odometer)} miles</li><li>⛽ ${esc(v.fuel||'Not specified')}</li><li>⚙ ${esc(v.transmission||'Not specified')}</li></ul><div class="vfoot"><b>${money(v.price)}</b><a href="vehicle.html?id=${encodeURIComponent(v.id)}">Explore vehicle →</a></div></div></article>`).join('');
+   pager.innerHTML=pages<2?'':`<button ${page===1?'disabled':''} data-p="${page-1}">← Previous</button>`+Array.from({length:pages},(_,i)=>`<button class="${i+1===page?'on':''}" data-p="${i+1}">${i+1}</button>`).join('')+`<button ${page===pages?'disabled':''} data-p="${page+1}">Next →</button>`;
+  };
+  pager.addEventListener('click',e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(p){page=Number(p);render();scrollTo({top:count.offsetTop-120,behavior:'smooth'})}});
+  form.addEventListener('submit',e=>{e.preventDefault();page=1;render()});
+  [make,price,year,sort].filter(Boolean).forEach(el=>el.addEventListener('change',()=>{page=1;render()}));
+  model?.addEventListener('input',()=>{page=1;render()});
+  grid.addEventListener('click',e=>{const btn=e.target.closest('[data-save-car]');if(!btn)return;const id=String(btn.dataset.saveCar),ids=readSaved(),next=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];writeSaved(next);btn.classList.toggle('saved',next.includes(id));btn.textContent=next.includes(id)?'♥':'♡';});
+  render();
+ }
+ const det=$('#vehicle-detail');
+ if(det){
+  const id=new URLSearchParams(location.search).get('id'),v=CARS.find(c=>String(c.id)===id);
+  if(!v){det.innerHTML='<section class="wrap vehicle-not-found"><p class="eyebrow">KENZORA AUTO INVENTORY</p><h1>Vehicle not found</h1><p>This listing may have been removed or is no longer available.</p><a class="btn" href="inventory.html">Browse inventory</a></section>';return;}
+  const title=nm(v),titleStatus=v.title||'Rebuilt title',sets={'After restoration':v.after||[],'Before restoration':v.before||[]},first=sets['After restoration'].length?'After restoration':'Before restoration';
+  const specs=[['Year',v.year],['Make',v.make],['Model',v.model],['Trim',v.trim],['Mileage',v.odometer?num(v.odometer)+' miles':''],['Engine',v.engine],['Transmission',v.transmission],['Drivetrain',v.drivetrain],['Fuel type',v.fuel],['Body style',v.body],['Exterior colour',v.color],['Interior colour',v.interiorColor],['Doors',v.doors],['Cylinders',v.cylinders],['VIN',v.vin],['Stock number',v.stock],['Title status',titleStatus]].filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=='');
+  const inquiry=encodeURIComponent(title),price=v.price?money(v.price):'Contact for price';
+  document.title=`${title} | ${titleStatus} | Kenzora Auto`;
+  const desc=`Explore the ${title} at Kenzora Auto in Williamstown, New Jersey. View available vehicle photos, specifications, title information and restoration details.`;
+  let md=document.querySelector('meta[name="description"]');if(md)md.content=desc;
+  let og=document.querySelector('meta[property="og:title"]');if(og)og.content=document.title;
+  let ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.content=desc;
+  let canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=location.href.split('#')[0];
+  det.innerHTML=`<div class="vehicle-detail-wrap">
+   <nav class="vehicle-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="inventory.html">Inventory</a><span>/</span><span>${esc(title)}</span></nav>
+   ${v.sample?'<div class="sample-notice"><strong>Illustrative listing:</strong> this vehicle, price and specification are an example, not a confirmed vehicle currently offered for sale.</div>':''}
+   <section class="vehicle-profile-heading"><div><p class="eyebrow">KENZORA VEHICLE PROFILE</p><h1>${esc(title)}</h1><div class="vehicle-profile-chips"><span>${esc(v.year)}</span><span>${num(v.odometer)} miles</span><span>${esc(v.transmission||'Transmission not specified')}</span><span>${esc(titleStatus)}</span></div></div><button class="ka-save-car vehicle-save" type="button" data-save-car="${esc(v.id)}">♡ Save vehicle</button></section>
+   <div class="vehicle-profile-layout">
+    <div class="vehicle-profile-main">
+     <section class="vehicle-gallery-card"><div class="vehicle-gallery-heading"><div><p class="eyebrow">PHOTO GALLERY</p><h2>See the vehicle</h2></div><span>Photos supplied for this listing</span></div>
+      <div class="tabs vehicle-gallery-tabs"><button class="chip ${first==='After restoration'?'on':''}" type="button" data-t="After restoration">After restoration (${sets['After restoration'].length})</button><button class="chip ${first==='Before restoration'?'on':''}" type="button" data-t="Before restoration">Before restoration (${sets['Before restoration'].length})</button></div>
+      <div class="gmain vehicle-gallery-main" id="gmain"></div><div class="gthumbs" id="gthumbs"></div>
+      <div class="ka-lightbox" id="ka-lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded vehicle photos"><button class="ka-lightbox-close" type="button" data-lightbox-close aria-label="Close expanded photo">×</button><button class="ka-lightbox-nav prev" type="button" data-lightbox-prev aria-label="Previous photo">‹</button><img id="ka-lightbox-image" alt="Expanded vehicle photo"><button class="ka-lightbox-nav next" type="button" data-lightbox-next aria-label="Next photo">›</button></div>
+     </section>
+     <section class="vehicle-content-panel"><p class="eyebrow">AT A GLANCE</p><h2>Vehicle overview</h2><div class="vehicle-spec-grid">${specs.slice(0,8).map(([k,val])=>`<div><span>${esc(k)}</span><strong>${esc(val)}</strong></div>`).join('')}</div></section>
+     <section class="vehicle-content-panel"><p class="eyebrow">TRANSPARENCY MATTERS</p><h2>Damage &amp; restoration information</h2><div class="vehicle-history-grid"><article><span class="vehicle-history-icon">01</span><h3>Reported previous damage</h3><p>${esc(v.primaryDamage||'Contact our team for the vehicle-specific damage information.')}${v.secondaryDamage?'<br>'+esc(v.secondaryDamage):''}</p></article><article><span class="vehicle-history-icon">02</span><h3>Repair information</h3><p>${esc(v.repair||'Ask our team for the available repair records and supporting documentation for this vehicle.')}</p></article></div>${v.highlights?'<p class="vehicle-extra-note"><strong>Highlights:</strong> '+esc(v.highlights)+'</p>':''}${v.notes?'<p class="vehicle-extra-note">'+esc(v.notes)+'</p>':''}</section>
+     <section class="vehicle-content-panel"><p class="eyebrow">FULL SPECIFICATION</p><h2>Vehicle details</h2><div class="vehicle-spec-list">${specs.map(([k,val])=>`<div><span>${esc(k)}</span><strong>${esc(val)}</strong></div>`).join('')}</div></section>
+     <section class="vehicle-transparency-note"><h2>Before you decide</h2><p>Review the title status and available records for this specific vehicle. You may also arrange an independent inspection and ask us to clarify any detail before making a purchase decision. Availability, viewing arrangements and purchase terms should be confirmed directly with Kenzora Auto.</p></section>
+    </div>
+    <aside class="vehicle-enquiry-card"><p class="eyebrow">YOUR NEXT STEP</p><span class="vehicle-status-label">${esc(titleStatus)}</span><div class="vehicle-price">${esc(price)} <small>USD</small></div><p>Interested in this vehicle? Contact our team to confirm current availability, ask questions or arrange a viewing.</p><a class="btn vehicle-primary-cta" href="contact.html?vehicle=${encodeURIComponent(title)}#book-viewing">Enquire about this vehicle →</a><a class="btn out" href="https://wa.me/${WA}?text=${encodeURIComponent('Hello Kenzora Auto, I would like to enquire about '+title+'.')}">Chat on WhatsApp</a><a class="vehicle-phone" href="tel:${TEL}">${PHONE}</a><div class="vehicle-dealer-location"><span>General business location</span><strong>${DEALER_AREA}</strong><small>Viewings are strictly by appointment. The exact meeting location will be confirmed with you.</small></div><a class="vehicle-back-link" href="inventory.html">← Back to inventory</a></aside>
+   </div>
+  </div>`;
+  const lightbox=$('#ka-lightbox');let current=first,index=0;
+  const updateLightbox=()=>{if(!lightbox.hidden){$('#ka-lightbox-image').src=cl(sets[current][index],1800);$('#ka-lightbox-image').alt=title+' '+current+' photo '+(index+1)}};
+  const closeLightbox=()=>{lightbox.hidden=true;document.body.classList.remove('ka-lightbox-open')};
+  const show=()=>{const photos=sets[current];$('#gmain').innerHTML=photos.length?`<button type="button" class="ka-gallery-open" data-gallery-open aria-label="Expand vehicle photo"><img class="ka-gallery-main-image" src="${esc(cl(photos[index],1400))}" alt="${esc(title)} — ${esc(current)} photo ${index+1}"><span>View full image ↗</span></button>${photos.length>1?'<button class="gn gp" type="button" aria-label="Previous photo">‹</button><button class="gn gx" type="button" aria-label="Next photo">›</button>':''}`:ph('Vehicle photos');$('#gthumbs').innerHTML=photos.map((p,i)=>`<button type="button" class="vehicle-thumb ${i===index?'on':''}" data-i="${i}" aria-label="Show photo ${i+1}"><img src="${esc(cl(p,220))}" alt=""></button>`).join('');updateLightbox()};
+  det.addEventListener('click',e=>{const t=e.target.closest('button')||e.target;if(t.dataset.saveCar!==undefined){const ids=readSaved(),key=String(t.dataset.saveCar),next=ids.includes(key)?ids.filter(x=>x!==key):[...ids,key];writeSaved(next);t.classList.toggle('saved',next.includes(key));t.textContent=next.includes(key)?'♥ Saved':'♡ Save vehicle';return;}if(t.dataset.t){current=t.dataset.t;index=0;det.querySelectorAll('.vehicle-gallery-tabs .chip').forEach(b=>b.classList.toggle('on',b===t));show();return;}if(t.hasAttribute('data-gallery-open')){lightbox.hidden=false;document.body.classList.add('ka-lightbox-open');updateLightbox();return;}if(t.hasAttribute('data-lightbox-close')||t===lightbox){closeLightbox();return;}if(t.hasAttribute('data-lightbox-prev')&&sets[current].length){index=(index-1+sets[current].length)%sets[current].length;show();return;}if(t.hasAttribute('data-lightbox-next')&&sets[current].length){index=(index+1)%sets[current].length;show();return;}if(t.dataset.i!==undefined){index=Number(t.dataset.i);show();return;}if(t.classList.contains('gx')&&sets[current].length){index=(index+1)%sets[current].length;show();return;}if(t.classList.contains('gp')&&sets[current].length){index=(index-1+sets[current].length)%sets[current].length;show();return;}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lightbox.hidden)closeLightbox();if(!lightbox.hidden&&e.key==='ArrowRight'&&sets[current].length){index=(index+1)%sets[current].length;show()}if(!lightbox.hidden&&e.key==='ArrowLeft'&&sets[current].length){index=(index-1+sets[current].length)%sets[current].length;show()}});
+  show();
+  if(!v.sample){
+   const ld={ '@context':'https://schema.org','@type':'Vehicle',name:title,brand:{'@type':'Brand',name:v.make},model:v.model,modelDate:String(v.year),vehicleTransmission:v.transmission,fuelType:v.fuel,vehicleIdentificationNumber:v.vin||undefined,mileageFromOdometer:v.odometer?{'@type':'QuantitativeValue',value:v.odometer,unitCode:'SMI'}:undefined,offers:v.price?{'@type':'Offer',price:v.price,priceCurrency:'USD',availability:'https://schema.org/InStock',url:location.href}:undefined};
+   const script=document.createElement('script');script.type='application/ld+json';script.textContent=JSON.stringify(ld);document.head.appendChild(script);
+  }
+ }
+});
