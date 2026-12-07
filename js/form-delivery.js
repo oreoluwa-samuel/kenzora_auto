@@ -38,8 +38,9 @@
  async function sendNotification(payload){
   return notify(payload);
  }
- function success(form,message,extra){
-  const node=statusNode(form);if(node)node.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.'+(extra||'');
+ function success(form){
+  const node=statusNode(form);
+  if(node)node.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.';
   form.reset();
  }
  function error(form,error){
