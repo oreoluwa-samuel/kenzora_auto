@@ -10,26 +10,37 @@ const writeSaved=ids=>localStorage.setItem('kenzoraSavedCars',JSON.stringify(ids
 loadCars().then(CARS=>{
  const grid=$('#vehicle-grid');
  if(grid){
-  const form=$('#inventory-search'),q=new URLSearchParams(location.search),make=form?.elements.make,model=form?.elements.model,price=form?.elements.price,year=form?.elements.year,sort=$('#sort'),count=$('#result-count'),empty=$('#empty-inventory'),pager=$('#pager');
+  const form=$('#inventory-search'),q=new URLSearchParams(location.search),make=form?.elements.make,model=form?.elements.model,price=form?.elements.price,minPrice=form?.elements.minPrice,year=form?.elements.year,body=form?.elements.body,fuel=form?.elements.fuel,transmission=form?.elements.transmission,sort=$('#sort'),count=$('#result-count'),empty=$('#empty-inventory'),pager=$('#pager'),clear=$('#clear-inventory');
   let page=1;
-  // Only show makes that actually exist in the currently loaded inventory.
+  const clean=s=>String(s??'').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const unique=key=>[...new Set(CARS.map(v=>v[key]).filter(Boolean).map(String))].sort((a,b)=>a.localeCompare(b));
   if(make){
    const selected=q.get('make')||'';
-   const makes=[...new Set(CARS.map(v=>v.make).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-   make.innerHTML='<option value="">Any make</option>'+makes.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
-   if(selected&&!makes.some(m=>m.toLowerCase()===selected.toLowerCase()))make.insertAdjacentHTML('beforeend',`<option value="${esc(selected)}">${esc(selected)}</option>`);
+   const makes=unique('make');
+   make.innerHTML='<option value="">Any make</option>'+makes.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
+   if(selected&&!makes.some(m=>clean(m)===clean(selected)))make.insertAdjacentHTML('beforeend','<option value="'+esc(selected)+'">'+esc(selected)+'</option>');
   }
   for(const [k,val] of q)if(form&&form.elements[k])form.elements[k].value=val;
-  if(model)model.placeholder='Any model (e.g. Camry, X5, Q50)';
-  const clearForm=()=>{form.reset();page=1;render();history.replaceState({},'',location.pathname)};
+  if(model)model.placeholder='e.g. Camry, X5, AMG GT';
+  const clearForm=()=>{
+   form.reset();page=1;
+   if(sort)sort.value='default';
+   history.replaceState({},'',location.pathname);
+   render();
+  };
   const render=()=>{
-   const d=Object.fromEntries(new FormData(form)),tokens=String(d.model||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
+   const d=Object.fromEntries(new FormData(form));
+   const tokens=clean(d.model).split(/\s+/).filter(Boolean);
    let results=CARS.filter(v=>{
-    const text=[v.year,v.make,v.model,v.trim,v.body,v.fuel,v.title,v.stock].join(' ').toLowerCase();
-    return (!d.make||String(v.make||'').toLowerCase()===d.make.toLowerCase())
-     &&(!tokens.length||tokens.every(t=>text.includes(t)))
+    const searchable=clean([v.year,v.make,v.model,v.trim,v.body,v.fuel,v.title,v.stock,v.engine,v.transmission,v.drivetrain].join(' '));
+    return (!d.make||clean(v.make)===clean(d.make))
+     &&(!tokens.length||tokens.every(token=>searchable.includes(token)))
      &&(!d.price||Number(v.price||0)<=Number(d.price))
-     &&(!d.year||Number(v.year||0)>=Number(d.year));
+     &&(!d.minPrice||Number(v.price||0)>=Number(d.minPrice))
+     &&(!d.year||Number(v.year||0)>=Number(d.year))
+     &&(!d.body||clean(v.body)===clean(d.body))
+     &&(!d.fuel||clean(v.fuel)===clean(d.fuel))
+     &&(!d.transmission||clean(v.transmission||v.trans)===clean(d.transmission));
    });
    const sortValue=sort?.value||'default';
    if(sortValue==='price-low')results.sort((a,b)=>Number(a.price||0)-Number(b.price||0));
@@ -37,28 +48,28 @@ loadCars().then(CARS=>{
    if(sortValue==='year')results.sort((a,b)=>Number(b.year||0)-Number(a.year||0));
    const pages=Math.max(1,Math.ceil(results.length/PER));page=Math.min(page,pages);
    const shown=results.slice((page-1)*PER,page*PER);
-   if(count)count.textContent=CARS.length? (results.length?`Showing ${(page-1)*PER+1}–${(page-1)*PER+shown.length} of ${results.length} vehicles`:`No vehicles match your search. ${CARS.length} vehicle(s) currently listed.`):'';
+   if(count)count.textContent=CARS.length?(results.length?`Showing ${(page-1)*PER+1}–${(page-1)*PER+shown.length} of ${results.length} vehicles`:`No vehicles match your search. ${CARS.length} vehicle(s) currently listed.`):'';
    if(empty){
     empty.hidden=results.length>0;
     const h=empty.querySelector('h3'),p=empty.querySelector('p'),cta=empty.querySelector('a');
     if(!CARS.length){
      if(h)h.textContent=window.KENZORA_INVENTORY_ERROR?'Inventory temporarily unavailable':'No vehicles currently listed';
      if(p)p.textContent=window.KENZORA_INVENTORY_ERROR?'We are having trouble loading the inventory. Please contact our team for assistance.':'Our available vehicle listings will appear here. Contact us and tell us what you are looking for.';
-     if(cta)cta.textContent='Contact Kenzora Auto';
+     if(cta){cta.textContent='Contact Kenzora Auto';cta.href='contact.html';cta.onclick=null;}
     }else{
      if(h)h.textContent='No vehicles match those filters';
-     if(p)p.textContent='Try another make, model, year or price, or clear your filters to see all available vehicles.';
-     if(cta)cta.textContent='Clear all filters';
+     if(p)p.textContent='Try another search or reset the filters to see all available vehicles.';
+     if(cta){cta.textContent='Reset filters';cta.href='#inventory-search';cta.onclick=e=>{e.preventDefault();clearForm()};}
     }
-    if(cta){cta.href=CARS.length?'#inventory-search':'contact.html';cta.onclick=CARS.length?(e=>{e.preventDefault();clearForm()}):null;}
    }
-   grid.innerHTML=shown.map(v=>`<article class="vcard"><div class="vimg">${cover(v)}<span class="vbadge">${esc(v.title||'Rebuilt title')}</span><button class="ka-save-car ${readSaved().includes(String(v.id))?'saved':''}" type="button" data-save-car="${esc(v.id)}" aria-label="Save ${esc(nm(v))}">${readSaved().includes(String(v.id))?'♥':'♡'}</button>${v.sample?'<span class="vsample">Illustrative listing</span>':''}</div><div class="vinfo"><p class="vehicle-card-kicker">${esc(v.year)} · ${esc(v.body||'Vehicle')}</p><h3>${esc(nm(v))}</h3><ul><li>◷ ${num(v.odometer)} miles</li><li>⛽ ${esc(v.fuel||'Not specified')}</li><li>⚙ ${esc(v.transmission||'Not specified')}</li></ul><div class="vfoot"><b>${money(v.price)}</b><a href="vehicle.html?id=${encodeURIComponent(v.id)}">Explore vehicle →</a></div></div></article>`).join('');
+   grid.innerHTML=shown.map(v=>`<article class="vcard"><div class="vimg">${cover(v)}<span class="vbadge">${esc(v.title||'Rebuilt title')}</span><button class="ka-save-car ${readSaved().includes(String(v.id))?'saved':''}" type="button" data-save-car="${esc(v.id)}" aria-label="Save ${esc(nm(v))}">${readSaved().includes(String(v.id))?'♥':'♡'}</button>${v.sample?'<span class="vsample">Illustrative listing</span>':''}</div><div class="vinfo"><p class="vehicle-card-kicker">${esc(v.year)} · ${esc(v.body||'Vehicle')}</p><h3>${esc(nm(v))}</h3><ul><li>◷ ${num(v.odometer)} miles</li><li>⛽ ${esc(v.fuel||'Not specified')}</li><li>⚙ ${esc(v.transmission||'Not specified')}</li></ul><div class="vfoot"><b>${money(v.price)}</b><a href="vehicle.html?id=${encodeURIComponent(v.id)}">View vehicle details →</a></div></div></article>`).join('');
    pager.innerHTML=pages<2?'':`<button ${page===1?'disabled':''} data-p="${page-1}">← Previous</button>`+Array.from({length:pages},(_,i)=>`<button class="${i+1===page?'on':''}" data-p="${i+1}">${i+1}</button>`).join('')+`<button ${page===pages?'disabled':''} data-p="${page+1}">Next →</button>`;
   };
   pager.addEventListener('click',e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(p){page=Number(p);render();scrollTo({top:count.offsetTop-120,behavior:'smooth'})}});
   form.addEventListener('submit',e=>{e.preventDefault();page=1;render()});
-  [make,price,year,sort].filter(Boolean).forEach(el=>el.addEventListener('change',()=>{page=1;render()}));
+  [make,price,minPrice,year,body,fuel,transmission,sort].filter(Boolean).forEach(el=>el.addEventListener('change',()=>{page=1;render()}));
   model?.addEventListener('input',()=>{page=1;render()});
+  clear?.addEventListener('click',clearForm);
   grid.addEventListener('click',e=>{const btn=e.target.closest('[data-save-car]');if(!btn)return;const id=String(btn.dataset.saveCar),ids=readSaved(),next=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];writeSaved(next);btn.classList.toggle('saved',next.includes(id));btn.textContent=next.includes(id)?'♥':'♡';});
   render();
  }
