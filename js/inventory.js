@@ -117,8 +117,28 @@ loadCars().then(CARS=>{
   const lightbox=$('#ka-lightbox');let current=first,index=0;
   const updateLightbox=()=>{if(!lightbox.hidden){$('#ka-lightbox-image').src=cl(sets[current][index],1800);$('#ka-lightbox-image').alt=title+' '+current+' photo '+(index+1)}};
   const closeLightbox=()=>{lightbox.hidden=true;document.body.classList.remove('ka-lightbox-open')};
-  const show=()=>{const photos=sets[current];$('#gmain').innerHTML=photos.length?`<button type="button" class="ka-gallery-open" data-gallery-open aria-label="Expand vehicle photo"><img class="ka-gallery-main-image" src="${esc(cl(photos[index],1400))}" alt="${esc(title)} — ${esc(current)} photo ${index+1}"><span>View full image ↗</span></button>${photos.length>1?'<button class="gn gp" type="button" aria-label="Previous photo">‹</button><button class="gn gx" type="button" aria-label="Next photo">›</button>':''}`:ph('Vehicle photos');$('#gthumbs').innerHTML=photos.map((p,i)=>`<button type="button" class="vehicle-thumb ${i===index?'on':''}" data-i="${i}" aria-label="Show photo ${i+1}"><img src="${esc(cl(p,220))}" alt=""></button>`).join('');updateLightbox()};
-  det.addEventListener('click',e=>{const t=e.target.closest('button')||e.target;if(t.dataset.saveCar!==undefined){const ids=readSaved(),key=String(t.dataset.saveCar),next=ids.includes(key)?ids.filter(x=>x!==key):[...ids,key];writeSaved(next);t.classList.toggle('saved',next.includes(key));t.textContent=next.includes(key)?'♥ Saved':'♡ Save vehicle';return;}if(t.dataset.t){current=t.dataset.t;index=0;det.querySelectorAll('.vehicle-gallery-tabs .chip').forEach(b=>b.classList.toggle('on',b===t));show();return;}if(t.hasAttribute('data-gallery-open')){lightbox.hidden=false;document.body.classList.add('ka-lightbox-open');updateLightbox();return;}if(t.hasAttribute('data-lightbox-close')||t===lightbox){closeLightbox();return;}if(t.hasAttribute('data-lightbox-prev')&&sets[current].length){index=(index-1+sets[current].length)%sets[current].length;show();return;}if(t.hasAttribute('data-lightbox-next')&&sets[current].length){index=(index+1)%sets[current].length;show();return;}if(t.dataset.i!==undefined){index=Number(t.dataset.i);show();return;}if(t.classList.contains('gx')&&sets[current].length){index=(index+1)%sets[current].length;show();return;}if(t.classList.contains('gp')&&sets[current].length){index=(index-1+sets[current].length)%sets[current].length;show();return;}});
+  let galleryRenderToken=0;
+  const show=()=>{
+   const photos=sets[current],main=$('#gmain'),thumbs=$('#gthumbs');
+   if(!photos.length){main.innerHTML=ph('Vehicle photos');thumbs.innerHTML='';updateLightbox();return;}
+   const selectedIndex=Math.max(0,Math.min(index,photos.length-1)),photoUrl=cl(photos[selectedIndex],1400),token=++galleryRenderToken;
+   // Keep the currently visible image in place until the next image has loaded.
+   const preload=new Image();preload.decoding='async';
+   preload.onload=()=>{
+    if(token!==galleryRenderToken)return;
+    main.innerHTML=`<button type="button" class="ka-gallery-open" data-gallery-open aria-label="Expand vehicle photo"><img class="ka-gallery-main-image" src="${esc(photoUrl)}" alt="${esc(title)} — ${esc(current)} photo ${selectedIndex+1}" decoding="async"><span>View full image ↗</span></button>${photos.length>1?'<button class="gn gp" type="button" aria-label="Previous photo">‹</button><button class="gn gx" type="button" aria-label="Next photo">›</button>':''}`;
+    thumbs.innerHTML=photos.map((p,i)=>`<button type="button" class="vehicle-thumb ${i===selectedIndex?'on':''}" data-i="${i}" aria-label="Show photo ${i+1}"><img src="${esc(cl(p,220))}" alt="" loading="lazy" decoding="async"></button>`).join('');
+    updateLightbox();
+   };
+   preload.onerror=()=>{
+    if(token!==galleryRenderToken)return;
+    main.innerHTML=`<div class="vehicle-photo-load-error"><p>This photo could not be loaded.</p><button type="button" class="btn out" data-photo-retry>Try again</button></div>`;
+    thumbs.innerHTML=photos.map((p,i)=>`<button type="button" class="vehicle-thumb ${i===selectedIndex?'on':''}" data-i="${i}" aria-label="Show photo ${i+1}"><img src="${esc(cl(p,220))}" alt="" loading="lazy" decoding="async"></button>`).join('');
+   };
+   preload.src=photoUrl;
+   if(preload.complete&&preload.naturalWidth)preload.onload();
+  };
+  det.addEventListener('click',e=>{const t=e.target.closest('button')||e.target;if(t.dataset.saveCar!==undefined){const ids=readSaved(),key=String(t.dataset.saveCar),next=ids.includes(key)?ids.filter(x=>x!==key):[...ids,key];writeSaved(next);t.classList.toggle('saved',next.includes(key));t.textContent=next.includes(key)?'♥ Saved':'♡ Save vehicle';return;}if(t.dataset.t){current=t.dataset.t;index=0;det.querySelectorAll('.vehicle-gallery-tabs .chip').forEach(b=>b.classList.toggle('on',b===t));show();return;}if(t.hasAttribute('data-gallery-open')){lightbox.hidden=false;document.body.classList.add('ka-lightbox-open');updateLightbox();return;}if(t.hasAttribute('data-lightbox-close')||t===lightbox){closeLightbox();return;}if(t.hasAttribute('data-lightbox-prev')&&sets[current].length){index=(index-1+sets[current].length)%sets[current].length;show();return;}if(t.hasAttribute('data-lightbox-next')&&sets[current].length){index=(index+1)%sets[current].length;show();return;}if(t.hasAttribute('data-photo-retry')){show();return;}if(t.dataset.i!==undefined){index=Number(t.dataset.i);show();return;}if(t.classList.contains('gx')&&sets[current].length){index=(index+1)%sets[current].length;show();return;}if(t.classList.contains('gp')&&sets[current].length){index=(index-1+sets[current].length)%sets[current].length;show();return;}});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lightbox.hidden)closeLightbox();if(!lightbox.hidden&&e.key==='ArrowRight'&&sets[current].length){index=(index+1)%sets[current].length;show()}if(!lightbox.hidden&&e.key==='ArrowLeft'&&sets[current].length){index=(index-1+sets[current].length)%sets[current].length;show()}});
   show();
   if(!v.sample){
