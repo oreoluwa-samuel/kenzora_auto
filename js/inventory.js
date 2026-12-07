@@ -74,7 +74,7 @@ loadCars().then(CARS=>{
   let md=document.querySelector('meta[name="description"]');if(md)md.content=desc;
   let og=document.querySelector('meta[property="og:title"]');if(og)og.content=document.title;
   let ogd=document.querySelector('meta[property="og:description"]');if(ogd)ogd.content=desc;
-  let canonical=document.querySelector('link[rel="canonical"]');if(canonical)canonical.href=location.href.split('#')[0];
+  let canonical=document.querySelector('link[rel="canonical"]');const canonicalUrl=location.origin+location.pathname+'?id='+encodeURIComponent(v.id);if(canonical)canonical.href=canonicalUrl;let robots=document.querySelector('meta[name="robots"]');if(!robots){robots=document.createElement('meta');robots.name='robots';document.head.appendChild(robots)}robots.content=v.sample?'noindex,follow':'index,follow';
   det.innerHTML=`<div class="vehicle-detail-wrap">
    <nav class="vehicle-breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="inventory.html">Inventory</a><span>/</span><span>${esc(title)}</span></nav>
    ${v.sample?'<div class="sample-notice"><strong>Illustrative listing:</strong> this vehicle, price and specification are an example, not a confirmed vehicle currently offered for sale.</div>':''}
@@ -102,7 +102,7 @@ loadCars().then(CARS=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lightbox.hidden)closeLightbox();if(!lightbox.hidden&&e.key==='ArrowRight'&&sets[current].length){index=(index+1)%sets[current].length;show()}if(!lightbox.hidden&&e.key==='ArrowLeft'&&sets[current].length){index=(index-1+sets[current].length)%sets[current].length;show()}});
   show();
   if(!v.sample){
-   const ld={ '@context':'https://schema.org','@type':'Vehicle',name:title,brand:{'@type':'Brand',name:v.make},model:v.model,modelDate:String(v.year),vehicleTransmission:v.transmission,fuelType:v.fuel,vehicleIdentificationNumber:v.vin||undefined,mileageFromOdometer:v.odometer?{'@type':'QuantitativeValue',value:v.odometer,unitCode:'SMI'}:undefined,offers:v.price?{'@type':'Offer',price:v.price,priceCurrency:'USD',availability:'https://schema.org/InStock',url:location.href}:undefined};
+   const ld={ '@context':'https://schema.org','@type':'Vehicle',name:title,brand:{'@type':'Brand',name:v.make},model:v.model,modelDate:String(v.year),vehicleTransmission:v.transmission,fuelType:v.fuel,vehicleIdentificationNumber:v.vin||undefined,mileageFromOdometer:v.odometer?{'@type':'QuantitativeValue',value:v.odometer,unitCode:'SMI'}:undefined,offers:v.price?{'@type':'Offer',price:v.price,priceCurrency:'USD',availability:'https://schema.org/InStock',url:canonicalUrl}:undefined};
    const script=document.createElement('script');script.type='application/ld+json';script.textContent=JSON.stringify(ld);document.head.appendChild(script);
   }
  }
