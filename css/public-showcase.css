@@ -21,3 +21,17 @@
 #ka-review-form input,#ka-review-form select,#ka-review-form textarea{width:100%;padding:12px;border:1px solid #d9e0ea;border-radius:8px;font:inherit;background:#fff}
 #ka-review-form button{justify-self:start}#ka-review-message{grid-column:1/-1;margin:0;color:#2864e8}
 @media(max-width:540px){#ka-review-form{grid-template-columns:1fr}#ka-review-form label:nth-of-type(4){grid-column:auto}.ka-review-submit{padding:20px}}
+
+
+/* Restoration gallery: image-led, clean automotive project cards. */
+.ka-public-showcase{padding:58px 0 76px!important;background:#f7f9fc;}
+.ka-public-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px!important;align-items:stretch;}
+.ka-public-gallery-card{border-radius:16px!important;box-shadow:0 10px 28px rgba(12,31,66,.06);transition:transform .2s ease,box-shadow .2s ease;}
+.ka-public-gallery-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(12,31,66,.10);}
+.ka-public-gallery-card img{height:250px!important;object-fit:cover;object-position:center;}
+.ka-public-gallery-card>div{padding:20px!important;}
+.ka-public-gallery-card h3{font-size:1.12rem;margin:8px 0!important;}
+.ka-public-gallery-card p{line-height:1.65;margin:8px 0 0;}
+.ka-stage{padding:6px 9px;border-radius:999px;background:#edf3ff;letter-spacing:.08em;}
+@media(max-width:800px){.ka-public-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:540px){.ka-public-gallery-grid{grid-template-columns:1fr;}.ka-public-gallery-card img{height:230px!important;}}
