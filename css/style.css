@@ -454,3 +454,53 @@ button.is-submitting::after{content:"";display:inline-block;width:15px;height:15
  .vehicle-enquiry-card{padding:14px!important;}
  .vehicle-enquiry-card .vehicle-price{font-size:1.55rem!important;}
 }
+
+
+/* Final layout refinement: no sideways page drift, tighter vehicle spacing. */
+html,body{max-width:100%;overflow-x:clip;}
+#vehicle-detail{width:100%;max-width:100%;overflow-x:clip;box-sizing:border-box;}
+#vehicle-detail *{box-sizing:border-box;}
+.vehicle-detail-wrap{width:100%;max-width:1240px;margin-inline:auto;padding:20px 22px 48px;}
+.vehicle-profile-heading{align-items:center;gap:12px;margin:8px 0 16px;min-width:0;}
+.vehicle-profile-heading>div{min-width:0;}
+.vehicle-profile-heading h1{overflow-wrap:anywhere;}
+.vehicle-profile-chips{gap:6px;margin-top:10px;}
+.vehicle-profile-chips span{padding:6px 10px;font-size:.72rem;}
+.vehicle-save{flex:0 0 auto;padding:8px 11px;font-size:.78rem;line-height:1.2;}
+.vehicle-profile-layout{grid-template-columns:minmax(0,1fr) minmax(260px,300px)!important;gap:16px!important;width:100%;min-width:0;}
+.vehicle-profile-main{gap:14px!important;min-width:0;width:100%;}
+.vehicle-gallery-card{padding:14px;}
+.vehicle-content-panel{padding:17px;}
+.vehicle-transparency-note{padding:16px 18px;}
+.vehicle-gallery-heading{margin:0 0 11px;gap:10px;}
+.vehicle-gallery-tabs{margin-bottom:10px;}
+.vehicle-gallery-main{min-height:0;}
+.vehicle-gallery-main .ka-gallery-main-image{max-height:520px;}
+.vehicle-enquiry-card{position:static!important;top:auto!important;padding:17px!important;gap:10px!important;min-width:0;width:100%;max-width:100%;}
+.vehicle-enquiry-card .vehicle-price{font-size:1.7rem;}
+.vehicle-enquiry-card>p:not(.eyebrow){font-size:.84rem;line-height:1.5;}
+.vehicle-enquiry-card .btn{min-height:42px;padding:10px 12px;font-size:.82rem;}
+.vehicle-dealer-location{padding:12px!important;}
+.vehicle-spec-grid>div,.vehicle-spec-list>div{gap:10px;padding:9px 0;font-size:.84rem;}
+.vehicle-history-grid{gap:10px;margin-top:12px;}
+.vehicle-history-grid article{padding:14px;}
+.vehicle-grid{gap:14px!important;}
+.vehicle-card{min-width:0;}
+.vehicle-body{padding:16px;}
+@media(max-width:1100px){
+ .vehicle-profile-layout{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;}
+ .vehicle-enquiry-card{grid-column:1;grid-row:1;max-width:none!important;}
+ .vehicle-profile-main{grid-column:1;grid-row:2;}
+}
+@media(max-width:700px){
+ .vehicle-detail-wrap{padding:14px 12px 34px;}
+ .vehicle-profile-heading{align-items:flex-start;flex-direction:column;}
+ .vehicle-save{align-self:flex-start;}
+ .vehicle-spec-grid,.vehicle-spec-list,.vehicle-history-grid{grid-template-columns:minmax(0,1fr);}
+ .vehicle-gallery-card{padding:10px;}
+ .vehicle-gallery-heading>span{display:none;}
+ .vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}
+}
+@media(max-width:480px){
+ .vehicle-grid{grid-template-columns:minmax(0,1fr)!important;}
+}
