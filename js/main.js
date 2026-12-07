@@ -46,3 +46,15 @@ while((emailNode=emailWalker.nextNode())){
   const tag=emailNode.parentElement?.tagName;
   if(tag!=='SCRIPT'&&tag!=='STYLE') emailNode.nodeValue=emailNode.nodeValue.replace(/hello@kenzoraauto\.com/gi,KENZORA_CONTACT_EMAIL);
 }
+
+// FAQ accordion: the entire question row is a button, matching Cedar Bloom Wellness.
+document.querySelectorAll('.faq-q').forEach(button=>{
+  button.setAttribute('aria-expanded','false');
+  button.addEventListener('click',()=>{
+    const item=button.closest('.faq-item');
+    const isOpen=item.classList.toggle('open');
+    button.setAttribute('aria-expanded',String(isOpen));
+    const icon=button.querySelector('.chev');
+    if(icon)icon.textContent=isOpen?'−':'+';
+  });
+});
