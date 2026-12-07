@@ -54,7 +54,7 @@
    const isSignup=form.closest('body')&&location.pathname.toLowerCase().endsWith('signup.html');
    const isBooking=form.closest('#book-viewing');
    const isInvestment=form.id==='investment-interest-form';
-   const source=isSignup?'signup':isBooking?'book-viewing':isInvestment?'investment-interest':'contact';
+   const source=isSignup?'signup':isBooking?'book-viewing':'contact';
    const details={};
    if(isSignup){
     details.consent=form.querySelector('[name="consent"]')?.checked===true;
@@ -70,7 +70,7 @@
    }else if(!isSignup){
     details.subject=String(data.subject||'General enquiry');
    }
-   const message=isSignup?'Customer requested Kenzora Auto updates.':isBooking?(data.message||'Customer requested a vehicle viewing.'):isInvestment?(data.message||'Customer submitted an investment enquiry.'):data.message;
+   const message=isSignup?'Customer requested Kenzora Auto updates.':isBooking?(data.message||'Customer requested a vehicle viewing.'):isInvestment?('Proposed investment amount (USD): '+String(data.investmentAmount||'Not provided')+'\n\nQuestions: '+String(data.message||'No additional questions provided.')):data.message;
    const record=common(data,source,details,message);
    await saveRecord(record);
    const subject=isSignup?'New Kenzora Auto signup':isBooking?'New Book a Viewing request':isInvestment?'New Kenzora Auto investment enquiry':'New Kenzora Auto website enquiry';
