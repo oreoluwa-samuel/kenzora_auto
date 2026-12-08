@@ -602,3 +602,38 @@ html,body{max-width:100%;overflow-x:clip;}
  #vehicle-detail .vehicle-enquiry-card{grid-column:1!important;grid-row:1!important;}
  #vehicle-detail .vehicle-gallery-main .ka-gallery-main-image{height:clamp(260px,72vw,460px)!important;}
 }
+
+
+/* Mobile vehicle-photo lightbox: give the photograph the full screen width. */
+@media(max-width:600px){
+ .ka-lightbox{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:0!important;
+  padding:64px 0 18px!important;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow:hidden;
+ }
+ .ka-lightbox img{
+  grid-column:1!important;
+  grid-row:1!important;
+  display:block!important;
+  width:100vw!important;
+  max-width:100vw!important;
+  max-height:calc(100vh - 100px)!important;
+  max-height:calc(100dvh - 100px)!important;
+  height:auto!important;
+  object-fit:contain!important;
+ }
+ .ka-lightbox-nav{
+  position:absolute!important;
+  top:50%!important;
+  transform:translateY(-50%);
+  z-index:2;
+  width:42px!important;
+  height:42px!important;
+ }
+ .ka-lightbox-nav.prev{left:10px!important;grid-column:auto!important;grid-row:auto!important;}
+ .ka-lightbox-nav.next{right:10px!important;grid-column:auto!important;grid-row:auto!important;}
+ .ka-lightbox-close{top:12px!important;right:12px!important;z-index:3;}
+}
