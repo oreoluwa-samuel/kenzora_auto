@@ -59,3 +59,47 @@
 .ka-table td select.ka-status-select:focus{outline:0;border-color:#2864e8;box-shadow:0 0 0 3px #2864e81a;}
 .ka-table td select.ka-status-select option{font:500 13px 'Poppins',sans-serif;padding:8px;}
 @media(max-width:760px){.ka-table td select.ka-status-select{width:132px;min-width:132px;}}
+
+/* Mobile-only admin enquiry layout. Desktop remains unchanged. */
+@media(max-width:760px){
+.ka-main,.ka-content,#ka-business-view,.ka-extra-view,.ka-extra-heading,.ka-extra-panel{min-width:0;max-width:100%}
+.ka-topbar{min-width:0;gap:10px;padding-left:12px;padding-right:12px}
+.ka-topbar>div:first-of-type{min-width:0;flex:1 1 auto}
+.ka-topbar>div:first-of-type>b{overflow-wrap:anywhere}
+.ka-admin-profile{flex:0 0 auto}
+.ka-content{width:100%;padding:20px 12px 28px;overflow-x:clip}
+#ka-business-view{width:100%;gap:14px}
+#ka-business-view .ka-extra-heading{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+#ka-business-view .ka-extra-heading>div:first-child{min-width:0}
+#ka-business-view .ka-extra-heading h1{font-size:clamp(1.55rem,7vw,2rem);line-height:1.15;overflow-wrap:anywhere}
+#ka-business-view .ka-extra-heading p{max-width:100%;font-size:.78rem;line-height:1.55;overflow-wrap:anywhere}
+#ka-business-view .ka-extra-heading>div:last-child{display:flex;flex-wrap:wrap;gap:8px}
+#ka-business-view .ka-extra-heading>div:last-child button{flex:1 1 130px;min-height:42px;margin:0}
+#ka-business-view:has(#be-rows) .ka-extra-panel{width:100%;min-width:0;padding:12px;overflow:hidden}
+#ka-business-view:has(#be-rows) .ka-extra-tools{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:9px;margin:0 0 14px}
+#ka-business-view:has(#be-rows) .ka-extra-tools input,#ka-business-view:has(#be-rows) .ka-extra-tools select{width:100%;min-width:0;max-width:100%;min-height:46px;font:400 16px 'Poppins',sans-serif;border-radius:10px}
+#ka-business-view:has(#be-rows) .ka-table-scroll{width:100%;min-width:0;overflow:visible}
+#ka-business-view:has(#be-rows) .ka-table{display:block;width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;background:transparent}
+#ka-business-view:has(#be-rows) .ka-table thead{display:none}
+#ka-business-view:has(#be-rows) .ka-table tbody{display:grid;width:100%;gap:12px}
+#ka-business-view:has(#be-rows) .ka-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;padding:8px 12px;border:1px solid #e7ecf3;border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(15,38,76,.045)}
+#ka-business-view:has(#be-rows) .ka-table tbody td,#ka-business-view:has(#be-rows) .ka-table tbody td:first-child{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:start;gap:8px;width:100%;min-width:0;padding:10px 0;border-bottom:1px solid #edf0f5;font-size:.75rem;line-height:1.55;overflow-wrap:anywhere;word-break:break-word}
+#ka-business-view:has(#be-rows) .ka-table tbody td:last-child{border-bottom:0}
+#ka-business-view:has(#be-rows) .ka-table tbody td::before{color:#8995a7;font-size:.58rem;line-height:1.5;font-weight:700;letter-spacing:.08em}
+#ka-business-view:has(#be-rows) .ka-table tbody td:nth-child(1)::before{content:"CUSTOMER"}
+#ka-business-view:has(#be-rows) .ka-table tbody td:nth-child(2)::before{content:"ENQUIRY"}
+#ka-business-view:has(#be-rows) .ka-table tbody td:nth-child(3)::before{content:"DATE"}
+#ka-business-view:has(#be-rows) .ka-table tbody td:nth-child(4)::before{content:"STATUS"}
+#ka-business-view:has(#be-rows) .ka-table tbody td:nth-child(5)::before{content:"CONTACT"}
+#ka-business-view:has(#be-rows) .ka-table tbody td:nth-child(4) select,#ka-business-view:has(#be-rows) .ka-table tbody td select.ka-status-select,#ka-business-view:has(#be-rows) .ka-table tbody td select[data-enq-status]{width:100%;min-width:0;max-width:100%;min-height:42px;font-size:16px}
+#ka-business-view:has(#be-rows) .ka-table tbody td.ka-contact-actions{display:flex;flex-wrap:wrap;gap:8px}
+#ka-business-view:has(#be-rows) .ka-table tbody td.ka-contact-actions::before{content:"CONTACT";flex:0 0 78px;padding-top:9px}
+#ka-business-view:has(#be-rows) .ka-contact-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 11px;font-size:.68rem}
+#ka-business-view:has(#be-rows) .ka-table tbody td[colspan]{display:block;text-align:center;padding:18px 8px}
+#ka-business-view:has(#be-rows) .ka-table tbody td[colspan]::before{content:none}
+}
+@media(max-width:380px){
+#ka-business-view:has(#be-rows) .ka-extra-panel{padding:9px}
+#ka-business-view:has(#be-rows) .ka-table tbody tr{padding-left:9px;padding-right:9px}
+#ka-business-view:has(#be-rows) .ka-table tbody td,#ka-business-view:has(#be-rows) .ka-table tbody td:first-child{grid-template-columns:74px minmax(0,1fr);gap:6px}
+}
