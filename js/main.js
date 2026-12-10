@@ -1,3 +1,12 @@
+// Use the clean project root for every homepage link across the site.
+const KENZORA_HOME_URL='/kenzora_auto/';
+document.querySelectorAll('a[href]').forEach(link=>{
+  const href=link.getAttribute('href');
+  if(href==='index.html'||href==='./index.html'||href==='/kenzora_auto/index.html'){
+    link.setAttribute('href',KENZORA_HOME_URL);
+  }
+});
+
 // Responsive shared navigation
 const burger=document.querySelector('.burger'),menu=document.querySelector('#main-menu');
 if(burger&&menu)burger.addEventListener('click',()=>{
