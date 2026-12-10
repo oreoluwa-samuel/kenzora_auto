@@ -23,3 +23,27 @@
 .workshop-visual.has-image{background:#0a1f44;}
 .workshop-visual.has-image:before,.workshop-visual.has-image:after{display:none;}
 .workshop-visual.has-image img{display:block;width:100%;height:100%;min-height:260px;object-fit:cover;position:absolute;inset:0;}
+
+
+/* Team page workshop image enlargement only. Other page layouts are untouched. */
+.team-page-workshop {}
+.workshop-panel{
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:34px;
+}
+.workshop-visual.has-image{
+  min-height:330px;
+  height:100%;
+}
+.workshop-visual.has-image img{
+  width:100%;
+  height:100%;
+  min-height:330px;
+  object-fit:cover;
+  object-position:center;
+}
+@media(max-width:650px){
+  .workshop-panel{grid-template-columns:minmax(0,1fr);gap:22px;}
+  .workshop-visual.has-image{min-height:260px;height:260px;}
+  .workshop-visual.has-image img{min-height:260px;height:260px;}
+}
