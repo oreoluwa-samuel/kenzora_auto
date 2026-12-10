@@ -1,12 +1,12 @@
 /* About page additions only. This file is loaded by about.html and does not alter other pages. */
 .about-workshop-section{padding:34px 0 72px}
-.about-workshop-panel{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,52px);align-items:center;background:#0a1f44;color:#fff;border-radius:24px;padding:clamp(22px,4vw,42px);overflow:hidden}
+.about-workshop-panel{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(22px,3vw,38px);align-items:center;background:#0a1f44;color:#fff;border-radius:24px;padding:clamp(22px,4vw,42px);overflow:hidden}
 .about-workshop-copy h2{color:#fff;max-width:560px}
 .about-workshop-copy p:not(.eyebrow){color:#d9e2f2;line-height:1.8}
 .about-workshop-copy .eyebrow{color:#a9c5f3}
 .about-workshop-copy .btn{margin-top:12px}
 .about-workshop-photo{margin:0;min-width:0}
-.about-workshop-photo img{display:block;width:100%;height:clamp(300px,34vw,460px);object-fit:cover;object-position:center;border-radius:17px;border:1px solid rgba(255,255,255,.2)}
+.about-workshop-photo img{display:block;width:100%;height:clamp(340px,39vw,510px);object-fit:cover;object-position:left center;border-radius:17px;border:1px solid rgba(255,255,255,.2)}
 .about-workshop-photo figcaption{font-size:.78rem;color:#cbd5e1;margin-top:10px}
 .about-team-vision{padding:70px 0}
 .about-team-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}
