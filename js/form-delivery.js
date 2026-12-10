@@ -55,7 +55,8 @@
    const isSignup=form.closest('body')&&location.pathname.toLowerCase().endsWith('signup.html');
    const isBooking=form.closest('#book-viewing');
    const isInvestment=form.id==='investment-interest-form';
-   const source=isSignup?'signup':isBooking?'book-viewing':'contact';
+   const isVehicleSpec=form.id==='vehicle-spec-form';
+   const source=isSignup?'signup':isBooking?'book-viewing':isInvestment?'investment-enquiry':isVehicleSpec?'vehicle-spec-request':'contact';
    const details={};
    if(isSignup){
     details.consent=form.querySelector('[name="consent"]')?.checked===true;
@@ -67,13 +68,18 @@
     details.vehicle=String(data.vehicle||'');
    }else if(isInvestment){
     details.subject='Investment enquiry';
+   }else if(isVehicleSpec){
+    details.subject='Vehicle specification request';
+    details.make=String(data.make||'');details.model=String(data.model||'');details.trim=String(data.trim||'');
+    details.colour=String(data.colour||'');details.budgetUSD=Number(data.budget)||null;
+    details.additionalNotes=String(data.message||'');
    }else if(!isSignup){
     details.subject=String(data.subject||'General enquiry');
    }
-   const message=isSignup?'Customer requested Kenzora Auto updates.':isBooking?(data.message||'Customer requested a vehicle viewing.'):isInvestment?('Proposed investment amount (USD): '+String(data.investmentAmount||'Not provided')+'\n\nQuestions: '+String(data.message||'No additional questions provided.')):data.message;
+   const message=isSignup?'Customer requested Kenzora Auto updates.':isBooking?(data.message||'Customer requested a vehicle viewing.'):isInvestment?('Proposed investment amount (USD): '+String(data.investmentAmount||'Not provided')+'\n\nQuestions: '+String(data.message||'No additional questions provided.')):isVehicleSpec?('Vehicle request: '+[data.make,data.model,data.trim,data.colour].filter(Boolean).join(' ')+'\nBudget (USD): '+String(data.budget||'Not provided')+'\nAdditional details: '+String(data.message||'None provided.')):data.message;
    const record=common(data,source,details,message);
    await saveRecord(record);
-   const subject=isSignup?'New Kenzora Auto signup':isBooking?'New Book a Viewing request':isInvestment?'New Kenzora Auto investment enquiry':'New Kenzora Auto website enquiry';
+   const subject=isSignup?'New Kenzora Auto signup':isBooking?'New Book a Viewing request':isInvestment?'New Kenzora Auto investment enquiry':isVehicleSpec?'New Kenzora Auto vehicle specification request':'New Kenzora Auto website enquiry';
    try{
     await sendNotification({...data,_subject:subject,_replyto:data.email||''});
     success(form);
