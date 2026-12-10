@@ -56,7 +56,7 @@
    const isBooking=form.closest('#book-viewing');
    const isInvestment=form.id==='investment-interest-form';
    const isVehicleSpec=form.id==='vehicle-spec-form';
-   const source=isSignup?'signup':isBooking?'book-viewing':isInvestment?'investment-enquiry':isVehicleSpec?'vehicle-spec-request':'contact';
+   const source=isSignup?'signup':isBooking?'book-viewing':'contact';
    const details={};
    if(isSignup){
     details.consent=form.querySelector('[name="consent"]')?.checked===true;
