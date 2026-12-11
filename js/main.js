@@ -1,4 +1,9 @@
 // Use the clean project root for every homepage link across the site.
+// Remove .html from the address bar when a visitor opens an older page URL.
+if (/\.html$/i.test(location.pathname) && !/\/(?:index|admin)\.html$/i.test(location.pathname)) {
+  history.replaceState(null, '', location.pathname.replace(/\.html$/i, '') + location.search + location.hash);
+}
+
 const KENZORA_HOME_URL='/kenzora_auto/';
 document.querySelectorAll('a[href]').forEach(link=>{
   const href=link.getAttribute('href');
