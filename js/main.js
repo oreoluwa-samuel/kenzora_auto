@@ -4,6 +4,8 @@ document.querySelectorAll('a[href]').forEach(link=>{
   const href=link.getAttribute('href');
   if(href==='index.html'||href==='./index.html'||href==='/kenzora_auto/index.html'){
     link.setAttribute('href',KENZORA_HOME_URL);
+  } else if(href && !/^(?:[a-z]+:|#|\/\/)/i.test(href) && /^[a-z0-9-]+\.html(?:[?#].*)?$/i.test(href)) {
+    link.setAttribute('href',href.replace(/\.html(?=([?#]|$))/i,''));
   }
 });
 
