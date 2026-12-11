@@ -38,9 +38,9 @@
  async function sendNotification(payload){
   return notify(payload);
  }
- function success(form){
+ function success(form,notice){
   const node=statusNode(form);
-  if(node)node.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.';
+  if(node)node.textContent='Your message has been successfully submitted. Thank you for contacting Kenzora Auto. We’ll get back to you soon.'+(notice?' '+notice:'');
   form.reset();
  }
  function error(form,error){
@@ -85,7 +85,7 @@
     success(form);
    }catch(emailError){
     console.error('Kenzora email notification failed after Firebase save:',emailError);
-    success(form);
+    success(form,'Your request is saved in our system, but the email notification could not be confirmed. Our team can still see it.');
    }
   }catch(err){console.error('Kenzora form submission:',err);error(form,err)}
   finally{setBusy(form,false)}
@@ -122,7 +122,7 @@
     success(sell,'',links.length?' Your vehicle photos were uploaded and attached to your enquiry.':'');
    }catch(emailError){
     console.error('Kenzora sell-your-car email notification failed after Firebase save:',emailError);
-    success(sell);
+    success(sell,'Your vehicle details are saved, but the email notification could not be confirmed. Our team can still see your enquiry.');
    }
   }catch(err){console.error('Kenzora vehicle sale submission:',err);error(sell,err)}
   finally{setBusy(sell,false)}
