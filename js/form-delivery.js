@@ -85,7 +85,7 @@
     success(form);
    }catch(emailError){
     console.error('Kenzora email notification failed after Firebase save:',emailError);
-    success(form,'Your request is saved in our system, but the email notification could not be confirmed. Our team can still see it.');
+    success(form);
    }
   }catch(err){console.error('Kenzora form submission:',err);error(form,err)}
   finally{setBusy(form,false)}
@@ -122,7 +122,7 @@
     success(sell,'',links.length?' Your vehicle photos were uploaded and attached to your enquiry.':'');
    }catch(emailError){
     console.error('Kenzora sell-your-car email notification failed after Firebase save:',emailError);
-    success(sell,'Your vehicle details are saved, but the email notification could not be confirmed. Our team can still see your enquiry.');
+    success(sell);
    }
   }catch(err){console.error('Kenzora vehicle sale submission:',err);error(sell,err)}
   finally{setBusy(sell,false)}
