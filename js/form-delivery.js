@@ -52,7 +52,7 @@
   if(node)node.textContent='';
   setBusy(form,true);
   try{
-   const isSignup=form.closest('body')&&location.pathname.toLowerCase().endsWith('signup.html');
+   const isSignup=form.closest('body')&&(location.pathname.toLowerCase().endsWith('/signup.html')||location.pathname.toLowerCase().endsWith('/signup'));
    const isBooking=form.closest('#book-viewing');
    const isInvestment=form.id==='investment-interest-form';
    const isVehicleSpec=form.id==='vehicle-spec-form';
